@@ -67,3 +67,22 @@ describe('the frame\'s measures are spawn\'s', () => {
     for (const m of css.matchAll(/(--sl-color-[\w-]+)\s*:\s*([^;]+);/g)) expect(m[2].trim(), m[1]).toMatch(/^var\(--[\w-]+\)$/)
   })
 })
+
+describe('every link in the frame leads somewhere (both languages)', () => {
+  it('tabs, panel rows, the bar\'s 이전 / 다음, the foot and the language links of every page resolve to a built page', async () => {
+    const { readdirSync, existsSync } = await import('node:fs')
+    const dist = join(root, 'dist')
+    const files = (readdirSync(dist, { recursive: true }) as string[]).map(String).filter(f => f.endsWith('index.html'))
+    const bad = new Set<string>()
+    for (const f of files) {
+      const doc = readFileSync(join(dist, f), 'utf8')
+      const frame = [/<header class="dsx-head"[\s\S]*?<\/header>/, /<div class="dsx-side"[\s\S]*?<\/nav>/, /<div class="dsx-bar"[\s\S]*?<\/span>\s*<\/div>/, /<footer class="dsx-foot"[\s\S]*?<\/footer>/].map(r => r.exec(doc)?.[0] ?? '').join('')
+      for (const [, href] of frame.matchAll(/href="(\/spawn-ui\/[^"#?]*)"/g)) {
+        const p = join(dist, href.replace(/^\/spawn-ui\//, ''), href.endsWith('/') ? 'index.html' : '')
+        if (!existsSync(p)) bad.add(`${f} → ${href}`)
+      }
+    }
+    expect(files.length).toBeGreaterThan(150) // 176 at the redesign: every page in both languages
+    expect([...bad]).toEqual([])
+  })
+})
