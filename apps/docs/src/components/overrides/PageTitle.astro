@@ -1,10 +1,24 @@
 ---
-// spawn's 40px session bar over the page: its title, and its path in mono as spawn shows a branch (docs redesign, Task 1)
+// spawn's 40px session bar over the page: its title, its path in mono as spawn shows a branch, then 이 페이지 and 이전 / 다음 (docs redesign, Tasks 1 and 3)
+import { CaretLeft, CaretRight } from '@phosphor-icons/react/dist/ssr'
 import { pagePath } from '../../lib/nav'
+import { flatToc } from '../../lib/toc'
+import PageToc from '../PageToc'
 const route = Astro.locals.starlightRoute
+const en = route.locale === 'en'
+const { prev, next } = route.pagination
+const toc = flatToc((route.toc?.items ?? []) as any)
 ---
 <div class="dsx-bar">
   <h1 id="_top">{route.entry.data.title}</h1>
   <span class="dsx-bar__path">{pagePath(route.entry.id)}</span>
-  <span class="dsx-bar__tools"><slot /></span>
+  <span class="dsx-bar__tools">
+    <PageToc client:visible items={toc} en={en} />
+    {prev
+      ? <a class="sp-icon-button sp-icon-button--md dsx-bar__nav" href={prev.href} aria-label={`${en ? 'Previous' : '이전'}: ${prev.label}`} title={prev.label}><CaretLeft size={14} aria-hidden="true" /></a>
+      : <span class="sp-icon-button sp-icon-button--md dsx-bar__nav dsx-bar__nav--off" aria-hidden="true"><CaretLeft size={14} /></span>}
+    {next
+      ? <a class="sp-icon-button sp-icon-button--md dsx-bar__nav" href={next.href} aria-label={`${en ? 'Next' : '다음'}: ${next.label}`} title={next.label}><CaretRight size={14} aria-hidden="true" /></a>
+      : <span class="sp-icon-button sp-icon-button--md dsx-bar__nav dsx-bar__nav--off" aria-hidden="true"><CaretRight size={14} /></span>}
+  </span>
 </div>

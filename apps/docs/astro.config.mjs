@@ -27,6 +27,7 @@ export default defineConfig({
         PageTitle: './src/components/overrides/PageTitle.astro',
         ContentPanel: './src/components/overrides/ContentPanel.astro',
         TwoColumnContent: './src/components/overrides/TwoColumnContent.astro',
+        Footer: './src/components/overrides/Footer.astro',
       },
       sidebar: [
         group('시작하기', 'Getting Started', [

@@ -1,0 +1,10 @@
+---
+// spawn's quiet foot (a turn's foot): 이전 and 다음 as words, not cards (docs redesign, Task 3)
+const route = Astro.locals.starlightRoute
+const en = route.locale === 'en'
+const { prev, next } = route.pagination
+---
+<footer class="dsx-foot">
+  {prev && <a class="dsx-foot__link" href={prev.href} rel="prev"><span class="dsx-foot__dir">{en ? 'Previous' : '이전'}</span>{prev.label}</a>}
+  {next && <a class="dsx-foot__link dsx-foot__link--next" href={next.href} rel="next"><span class="dsx-foot__dir">{en ? 'Next' : '다음'}</span>{next.label}</a>}
+</footer>
