@@ -3,6 +3,7 @@
 import Search from 'virtual:starlight/components/Search'
 import { BookOpen, GithubLogo, Palette, Package, SquaresFour } from '@phosphor-icons/react/dist/ssr'
 import { sections } from '../../lib/nav'
+import TopControls from '../TopControls'
 
 const route = Astro.locals.starlightRoute
 const tabs = sections(route.sidebar as any)
@@ -15,6 +16,10 @@ const koHref = `${base}${rest}`
 const enHref = `${base}/en${rest}`
 const home = en ? `${base}/en/` : `${base}/`
 ---
+<script is:inline>
+  // the stored text step before the first paint (src/lib/textStep.ts: spawn-ui-docs-text, ts-N on the root)
+  try { var s = Number(localStorage.getItem('spawn-ui-docs-text')); if ([80, 90, 110, 120, 130].indexOf(s) >= 0) document.documentElement.classList.add('ts-' + s) } catch (e) {}
+</script>
 <header class="dsx-head">
   <a class="dsx-brand" href={home}><span class="dsx-brand__mark" aria-hidden="true"></span>spawn-ui</a>
   <nav class="dsx-tabs" aria-label={en ? 'Sections' : '구역'}>
@@ -25,6 +30,7 @@ const home = en ? `${base}/en/` : `${base}/`
   </nav>
   <div class="dsx-head__right">
     <div class="dsx-search"><Search /></div>
+    <TopControls client:load en={en} />
     <div class="sp-segmented sp-segmented--xs dsx-lang" role="group" aria-label={en ? 'Language' : '언어'}>
       <a class="sp-segmented__item" href={koHref} lang="ko" aria-current={en ? undefined : "true"}>한</a>
       <a class="sp-segmented__item" href={enHref} lang="en" aria-current={en ? "true" : undefined}>EN</a>
