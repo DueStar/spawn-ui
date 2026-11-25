@@ -25,7 +25,7 @@ const home = en ? `${base}/en/` : `${base}/`
   <nav class="dsx-tabs" aria-label={en ? 'Sections' : '구역'}>
     {tabs.map((t, i) => {
       const Icon = icons[i] ?? BookOpen
-      return <a class={`dsx-tab${t.current ? ' dsx-tab--on' : ''}`} href={t.href} aria-current={t.current ? 'page' : undefined}><Icon size={14} weight={t.current ? 'fill' : 'regular'} aria-hidden="true" />{t.label}</a>
+      return <a class={`dsx-tab${t.current ? ' dsx-tab--on' : ''}`} href={t.href} aria-current={t.current ? 'page' : undefined}><Icon size={14} weight={t.current ? 'fill' : 'regular'} aria-hidden="true" /><span class="dsx-tab__label">{t.label}</span></a>
     })}
   </nav>
   <div class="dsx-head__right">

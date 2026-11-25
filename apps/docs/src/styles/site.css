@@ -101,3 +101,25 @@ html[data-theme] { scroll-padding-top: calc(var(--head-h) + var(--sess-bar-h) + 
 .dsx-foot__link--next { margin-left: auto; }
 .dsx-foot__dir { color: var(--ink-3); }
 .dsx-read .sl-markdown-content :is(h2, h3):focus { outline: none; }
+
+/* ---- a narrow window (Starlight folds its sidebar under 50rem): spawn folds its panel the same way (Task 4) ---- */
+.dsx-side__foot { display: none; }
+.sl-menu-button { -webkit-tap-highlight-color: transparent; }
+@media (max-width: 50rem) {
+  .dsx-head { padding-right: 44px; }
+  .dsx-brand { width: auto; padding: 0 6px 0 14px; border-right: 0; background: none; }
+  .dsx-tabs { padding-left: 2px; }
+  .dsx-tab { padding: 5px 8px; }
+  .dsx-tab__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .dsx-head__right > :not(.dsx-search) { display: none; }
+  .dsx-search button[data-open-modal] { min-width: 0; width: 26px; padding: 0; justify-content: center; }
+  .dsx-search button[data-open-modal] > :not(svg) { display: none; }
+  /* the menu button: spawn's 26px head icon, not a white disc */
+  .sl-menu-button.sl-menu-button { top: 9px; right: 8px; width: 26px; height: 26px; padding: 5px; border-radius: var(--r-s); background: transparent; color: var(--ink-3); box-shadow: none; }
+  .sl-menu-button.sl-menu-button:hover { background: var(--hover); color: var(--ink); }
+  .sl-menu-button.sl-menu-button:has(~ :popover-open) { background: var(--sel-bg); color: var(--ink); }
+  .sidebar-pane { background: var(--side-bg); animation: sp-panel-in 0.22s ease-out; }
+  .dsx-side__foot { display: flex; flex-direction: column; gap: 1px; margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .dsx-side__foot .dsx-row[aria-current]::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sidebar-pane { animation: none; } .dsx-tab, .dsx-row, .dsx-foot__link { transition: none; } }
