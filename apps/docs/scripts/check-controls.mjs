@@ -1,4 +1,4 @@
-/** Docs redesign, Task 2: the top bar in a real browser (text step keys and buttons, kept across pages, language link). node scripts/check-controls.mjs <dist> */
+/** Docs redesign, Task 2: the top bar in a real browser (text step buttons, kept across pages, the browser's own Ctrl+= left alone, language link). node scripts/check-controls.mjs <dist> */
 import { createRequire } from 'node:module'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
@@ -16,11 +16,11 @@ const cls = () => p.evaluate(() => document.documentElement.className)
 const tui = () => p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--t-ui').trim())
 const out = []
 out.push(['start', await cls(), await tui()])
-await p.keyboard.press('Control+Equal'); out.push(['ctrl+=', await cls(), await tui()])
-await p.keyboard.press('Control+Equal'); out.push(['ctrl+= x2', await cls(), await tui()])
+await p.getByRole('button', { name: '글자 크게' }).click(); out.push(['+ button', await cls(), await tui()])
+await p.getByRole('button', { name: '글자 크게' }).click(); out.push(['+ x2', await cls(), await tui()])
 await p.goto('http://127.0.0.1:4398/spawn-ui/tokens/color/', { waitUntil: 'networkidle' }); out.push(['next page', await cls(), await tui()])
 await p.getByRole('button', { name: '글자 작게' }).click(); out.push(['− button', await cls(), await tui()])
-await p.keyboard.press('Control+0'); out.push(['ctrl+0', await cls(), await tui()])
+await p.keyboard.press('Control+0'); out.push(['ctrl+0 (browser zoom, step stays)', await cls(), await tui()])
 await p.getByRole('link', { name: 'EN' }).click(); await p.waitForLoadState('networkidle'); out.push(['EN', p.url()])
 console.log(out.map(x => x.join(' | ')).join('\n')); console.log('errors:', errs.length ? errs : 'none')
 await b.close(); srv.close()

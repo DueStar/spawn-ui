@@ -80,7 +80,7 @@ html[data-theme] { scroll-padding-top: calc(var(--head-h) + var(--sess-bar-h) + 
 @media (max-width: 900px) { .dsx-read { padding: 0 16px; } .dsx-bar { padding-left: 16px; } }
 
 /* ---- previews (Preview.tsx) ---- */
-.dsp-preview { margin: 1.25rem 0; border: 1px solid var(--line); border-radius: var(--r-l); overflow: hidden; }
+.dsp-preview { isolation: isolate; margin: 1.25rem 0; border: 1px solid var(--line); border-radius: var(--r-l); overflow: hidden; }
 .dsp-preview__bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px; border-bottom: 1px solid var(--line); background: var(--side-bg); }
 .dsp-preview__scales { display: flex; gap: 2px; }
 .dsp-preview__bar button { padding: 2px 7px; border: 0; border-radius: var(--r-s); background: none; color: var(--ink-3); font: inherit; font-size: 11px; cursor: pointer; }
@@ -101,6 +101,17 @@ html[data-theme] { scroll-padding-top: calc(var(--head-h) + var(--sess-bar-h) + 
 .dsx-foot__link--next { margin-left: auto; }
 .dsx-foot__dir { color: var(--ink-3); }
 .dsx-read .sl-markdown-content :is(h2, h3):focus { outline: none; }
+
+/* ---- a middle window: the search folds to its icon, then the tabs to theirs, so nothing runs under the search (review) ---- */
+@media (max-width: 1240px) {
+  .dsx-search button[data-open-modal] { min-width: 0; width: 26px; padding: 0; justify-content: center; }
+  .dsx-search button[data-open-modal] > :not(svg) { display: none; }
+}
+@media (max-width: 1000px) {
+  .dsx-brand { width: auto; padding: 0 12px 0 14px; }
+  .dsx-tab { padding: 5px 8px; }
+  .dsx-tab__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
 
 /* ---- a narrow window (Starlight folds its sidebar under 50rem): spawn folds its panel the same way (Task 4) ---- */
 .dsx-side__foot { display: none; }

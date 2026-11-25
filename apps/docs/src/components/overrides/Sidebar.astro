@@ -25,5 +25,8 @@ const enHref = `${base}/en${rest}`
   // the current page's row in sight (as spawn keeps the chosen session in sight): only when it is below the panel's first screen
   const row = document.querySelector<HTMLElement>('.dsx-side a[aria-current="page"]')
   const pane = row?.closest<HTMLElement>('.sidebar-pane')
-  if (row && pane && row.offsetTop + row.offsetHeight > pane.clientHeight) pane.scrollTop = row.offsetTop - pane.clientHeight / 3
+  const inSight = () => { if (row && pane && row.offsetTop + row.offsetHeight > pane.clientHeight) pane.scrollTop = row.offsetTop - pane.clientHeight / 3 }
+  inSight()
+  // a narrow window: the panel is a closed popover at load (no size), so again when it opens
+  pane?.addEventListener('toggle', (e) => { if ((e as ToggleEvent).newState === 'open') inSight() })
 </script>

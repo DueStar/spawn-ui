@@ -31,11 +31,11 @@ describe('the built frame', () => {
   ] as const) {
     it(`${page}: the top bar's four tabs, the current one marked`, () => {
       const doc = html(page)
-      const head = /<header[^>]*class="[^"]*dsx-head[\s\S]*?<\/header>/.exec(doc)?.[0] ?? ''
-      expect(head, 'header.dsx-head').not.toBe('')
+      const head = /<div class="dsx-head"[\s\S]*?<\/nav>/.exec(doc)?.[0] ?? ''
+      expect(head, 'div.dsx-head').not.toBe('')
       const links = tag(head, /<a [^>]*class="dsx-tab[^"]*"[^>]*>[\s\S]*?<\/a>/g)
       expect(links.map(a => a.replace(/<[^>]+>/g, '').trim())).toEqual([...tabs])
-      const cur = links.filter(a => a.includes('aria-current="page"'))
+      const cur = links.filter(a => a.includes('aria-current="true"'))
       expect(cur).toHaveLength(1)
       expect(cur[0]).toContain(current)
     })
@@ -76,7 +76,7 @@ describe('every link in the frame leads somewhere (both languages)', () => {
     const bad = new Set<string>()
     for (const f of files) {
       const doc = readFileSync(join(dist, f), 'utf8')
-      const frame = [/<header class="dsx-head"[\s\S]*?<\/header>/, /<div class="dsx-side"[\s\S]*?<\/nav>/, /<div class="dsx-bar"[\s\S]*?<\/span>\s*<\/div>/, /<footer class="dsx-foot"[\s\S]*?<\/footer>/].map(r => r.exec(doc)?.[0] ?? '').join('')
+      const frame = [/<div class="dsx-head"[\s\S]*?<\/nav>[\s\S]*?GitHub/, /<div class="dsx-side"[\s\S]*?<\/nav>/, /<div class="dsx-bar"[\s\S]*?<\/span>\s*<\/div>/, /<footer class="dsx-foot"[\s\S]*?<\/footer>/].map(r => r.exec(doc)?.[0] ?? '').join('')
       for (const [, href] of frame.matchAll(/href="(\/spawn-ui\/[^"#?]*)"/g)) {
         const p = join(dist, href.replace(/^\/spawn-ui\//, ''), href.endsWith('/') ? 'index.html' : '')
         if (!existsSync(p)) bad.add(`${f} → ${href}`)
@@ -84,5 +84,43 @@ describe('every link in the frame leads somewhere (both languages)', () => {
     }
     expect(files.length).toBeGreaterThan(150) // 176 at the redesign: every page in both languages
     expect([...bad]).toEqual([])
+  })
+})
+
+describe('review fixes', () => {
+  const btn = () => html('components/actions/button/index.html')
+  it('a preview keeps its own stacking (a demo at z-index 50 stays under the bars)', () => {
+    expect(css).toMatch(/\.dsp-preview\s*\{[^}]*isolation:\s*isolate/)
+  })
+  it('between 50rem and 1240px the search folds to its icon and, under 1000px, the tabs to theirs (nothing under the search)', () => {
+    expect(css).toMatch(/@media \(max-width: 1240px\)[^{]*\{[^@]*\.dsx-search button\[data-open-modal\] > :not\(svg\)\s*\{\s*display:\s*none/)
+    expect(css).toMatch(/@media \(max-width: 1000px\)[^{]*\{[^@]*\.dsx-tab__label/)
+  })
+  it('the browser\'s own zoom keys stay the browser\'s: no Ctrl/⌘ = - 0 handler on the page', () => {
+    const src = readFileSync(join(root, 'src', 'components', 'TopControls.tsx'), 'utf8')
+    expect(src).not.toMatch(/keydown/)
+  })
+  it('one banner landmark: the top bar is a div inside Starlight\'s header', () => {
+    expect(btn()).not.toMatch(/<header[^>]*class="dsx-head"/)
+    expect(btn()).toMatch(/<div class="dsx-head"/)
+  })
+  it('a section tab says aria-current="true", not "page"', () => {
+    const head = /<div class="dsx-head"[\s\S]*?<\/nav>/.exec(btn())?.[0] ?? ''
+    expect(head).toMatch(/class="dsx-tab dsx-tab--on"[^>]*aria-current="true"/)
+    expect(head).not.toMatch(/aria-current="page"/)
+  })
+  it('the panel\'s group heads are not headings (the page outline starts at the page\'s h1)', () => {
+    const side = /<div class="dsx-side"[\s\S]*?<\/nav>/.exec(btn())?.[0] ?? ''
+    expect(side).not.toMatch(/<h[1-6]/)
+    expect(side).toMatch(/role="group" aria-labelledby=/)
+  })
+  it('search skips the path line', () => {
+    expect(btn()).toMatch(/class="dsx-bar__path" data-pagefind-ignore/)
+  })
+  it('no empty foot on pages without 이전 / 다음; 404\'s language links go to each home', () => {
+    expect(html('index.html')).not.toMatch(/class="dsx-foot"/)
+    const nf = html('404.html')
+    expect(nf).not.toMatch(/href="\/spawn-ui\/en\/404\/"/)
+    expect(nf).toMatch(/href="\/spawn-ui\/en\/"/)
   })
 })

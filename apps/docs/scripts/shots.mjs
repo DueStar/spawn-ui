@@ -24,7 +24,7 @@ const server = createServer((req, res) => {
   res.writeHead(200, { 'content-type': TYPES[extname(f)] ?? 'application/octet-stream' }); res.end(readFileSync(f))
 }).listen(4399)
 const pages = [['intro', '/spawn-ui/getting-started/introduction/'], ['button', '/spawn-ui/components/actions/button/'], ['color', '/spawn-ui/tokens/color/'], ['composer', '/spawn-ui/components/chat/composer/'], ['button-en', '/spawn-ui/en/components/actions/button/']]
-const sizes = [[1440, 900], [1100, 720], [390, 844]]
+const sizes = [[1440, 900], [1100, 720], [900, 720], [390, 844]]
 mkdirSync(out, { recursive: true })
 const browser = await chromium.launch({ headless: true }).catch(() => chromium.launch({ headless: true, channel: 'msedge' }))
 const problems = []

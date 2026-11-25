@@ -2,10 +2,12 @@
 // A list of the left panel: links as spawn's rows, groups under spawn's list head (docs redesign, Task 1)
 import type { NavEntry } from '../../lib/nav'
 const { entries, depth = 0 } = Astro.props as { entries: NavEntry[]; depth?: number }
+// group heads are labels, not headings: the page outline starts at the page's h1 (review)
+const slug = (s: string) => encodeURIComponent(s.toLowerCase().replace(/\s+/g, '-')).replace(/%/g, '')
 ---
 {entries.map(e => e.type === 'link'
   ? <a class="dsx-row" href={e.href} aria-current={e.isCurrent ? 'page' : undefined}>{e.label}</a>
-  : <section class={`dsx-group dsx-group--d${depth}`}>
-      <h2 class="dsx-group__head">{e.label}</h2>
+  : <section class={`dsx-group dsx-group--d${depth}`} role="group" aria-labelledby={`dsx-g-${slug(e.label)}`}>
+      <p class="dsx-group__head" id={`dsx-g-${slug(e.label)}`}>{e.label}</p>
       <Astro.self entries={e.entries} depth={depth + 1} />
     </section>)}

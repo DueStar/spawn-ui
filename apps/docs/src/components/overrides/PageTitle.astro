@@ -11,7 +11,7 @@ const toc = flatToc((route.toc?.items ?? []) as any)
 ---
 <div class="dsx-bar">
   <h1 id="_top">{route.entry.data.title}</h1>
-  <span class="dsx-bar__path">{pagePath(route.entry.id)}</span>
+  <span class="dsx-bar__path" data-pagefind-ignore>{pagePath(route.entry.id)}</span>
   <span class="dsx-bar__tools">
     <PageToc client:visible items={toc} en={en} />
     {prev

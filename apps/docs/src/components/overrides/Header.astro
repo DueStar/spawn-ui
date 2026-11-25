@@ -12,20 +12,22 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '')
 const en = route.locale === 'en'
 const path = Astro.url.pathname
 const rest = path.startsWith(`${base}/en/`) ? path.slice(`${base}/en`.length) : path.slice(base.length)
-const koHref = `${base}${rest}`
-const enHref = `${base}/en${rest}`
+// 404 has no English copy: its language links go to each home
+const notFound = route.entry.id === '404' || route.entry.id.endsWith('/404')
+const koHref = notFound ? `${base}/` : `${base}${rest}`
+const enHref = notFound ? `${base}/en/` : `${base}/en${rest}`
 const home = en ? `${base}/en/` : `${base}/`
 ---
 <script is:inline>
   // the stored text step before the first paint (src/lib/textStep.ts: spawn-ui-docs-text, ts-N on the root)
   try { var s = Number(localStorage.getItem('spawn-ui-docs-text')); if ([80, 90, 110, 120, 130].indexOf(s) >= 0) document.documentElement.classList.add('ts-' + s) } catch (e) {}
 </script>
-<header class="dsx-head">
+<div class="dsx-head">
   <a class="dsx-brand" href={home}><span class="dsx-brand__mark" aria-hidden="true"></span>spawn-ui</a>
   <nav class="dsx-tabs" aria-label={en ? 'Sections' : '구역'}>
     {tabs.map((t, i) => {
       const Icon = icons[i] ?? BookOpen
-      return <a class={`dsx-tab${t.current ? ' dsx-tab--on' : ''}`} href={t.href} aria-current={t.current ? 'page' : undefined}><Icon size={14} weight={t.current ? 'fill' : 'regular'} aria-hidden="true" /><span class="dsx-tab__label">{t.label}</span></a>
+      return <a class={`dsx-tab${t.current ? ' dsx-tab--on' : ''}`} href={t.href} aria-current={t.current ? 'true' : undefined}><Icon size={14} weight={t.current ? 'fill' : 'regular'} aria-hidden="true" /><span class="dsx-tab__label">{t.label}</span></a>
     })}
   </nav>
   <div class="dsx-head__right">
@@ -37,4 +39,4 @@ const home = en ? `${base}/en/` : `${base}/`
     </div>
     <a class="sp-icon-button sp-icon-button--head dsx-icon" href="https://github.com/DueStar/spawn-ui" aria-label="GitHub"><GithubLogo size={16} aria-hidden="true" /></a>
   </div>
-</header>
+</div>
