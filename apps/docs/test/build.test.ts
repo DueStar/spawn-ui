@@ -39,20 +39,20 @@ describe('the docs site', () => {
       expect(html(`en/releases/${pkg}/index.html`), pkg).toContain(v)
     }
   })
-  it('the Containers group is in the sidebar, and the scrollbar has a page, in each language', () => {
-    expect(html('getting-started/introduction/index.html')).toContain('담는 것')
-    expect(html('en/getting-started/introduction/index.html')).toContain('Containers')
+  it('the Containers group is in the sidebar under the 컴포넌트 tab, and the scrollbar has a page, in each language', () => {
+    expect(html('components/index.html')).toContain('담는 것')
+    expect(html('en/components/index.html')).toContain('Containers')
     expect(existsSync(join(dist, 'components', 'foundations', 'scrollbar', 'index.html'))).toBe(true)
     expect(existsSync(join(dist, 'en', 'components', 'foundations', 'scrollbar', 'index.html'))).toBe(true)
   })
-  it('the spawn groups (sessions, game) are in the sidebar, in each language', () => {
-    const ko = html('getting-started/introduction/index.html')
+  it('the spawn groups (sessions, game) are in the sidebar under the 컴포넌트 tab, in each language', () => {
+    const ko = html('components/index.html')
     for (const g of ['spawn · 세션', 'spawn · 게임']) expect(ko, g).toContain(g)
-    const en = html('en/getting-started/introduction/index.html')
+    const en = html('en/components/index.html')
     for (const g of ['spawn · sessions', 'spawn · game']) expect(en, g).toContain(g)
   })
-  it('the chat group is in the sidebar, in each language', () => {
-    expect(html('getting-started/introduction/index.html')).toContain('spawn · 채팅')
-    expect(html('en/getting-started/introduction/index.html')).toContain('spawn · chat')
+  it('the chat group is in the sidebar under the 컴포넌트 tab, in each language', () => {
+    expect(html('components/index.html')).toContain('spawn · 채팅')
+    expect(html('en/components/index.html')).toContain('spawn · chat')
   })
 })

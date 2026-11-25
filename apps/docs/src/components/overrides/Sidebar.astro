@@ -1,0 +1,10 @@
+---
+// spawn's left panel: only the current section's pages (as spawn's list holds only the sessions) (docs redesign, Task 1)
+import { sections } from '../../lib/nav'
+import SideList from './SideList.astro'
+const cur = sections(Astro.locals.starlightRoute.sidebar as any).find(s => s.current)
+---
+<div class="dsx-side">
+  {cur && <p class="dsx-side__title">{cur.label}</p>}
+  {cur && <SideList entries={cur.entries} />}
+</div>

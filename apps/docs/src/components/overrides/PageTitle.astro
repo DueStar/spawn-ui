@@ -1,0 +1,10 @@
+---
+// spawn's 40px session bar over the page: its title, and its path in mono as spawn shows a branch (docs redesign, Task 1)
+import { pagePath } from '../../lib/nav'
+const route = Astro.locals.starlightRoute
+---
+<div class="dsx-bar">
+  <h1 id="_top">{route.entry.data.title}</h1>
+  <span class="dsx-bar__path">{pagePath(route.entry.id)}</span>
+  <span class="dsx-bar__tools"><slot /></span>
+</div>

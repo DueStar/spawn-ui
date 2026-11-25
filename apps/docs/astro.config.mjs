@@ -18,7 +18,16 @@ export default defineConfig({
       locales: { root: { label: '한국어', lang: 'ko' }, en: { label: 'English', lang: 'en' } },
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/DueStar/spawn-ui' }],
       customCss: ['@spawn-ui/react/styles.css', './src/styles/site.css'],
-      components: { ThemeProvider: './src/components/overrides/ThemeProvider.astro', ThemeSelect: './src/components/overrides/ThemeSelect.astro' },
+      components: {
+        ThemeProvider: './src/components/overrides/ThemeProvider.astro',
+        ThemeSelect: './src/components/overrides/ThemeSelect.astro',
+        // the frame is spawn's window (docs redesign)
+        Header: './src/components/overrides/Header.astro',
+        Sidebar: './src/components/overrides/Sidebar.astro',
+        PageTitle: './src/components/overrides/PageTitle.astro',
+        ContentPanel: './src/components/overrides/ContentPanel.astro',
+        TwoColumnContent: './src/components/overrides/TwoColumnContent.astro',
+      },
       sidebar: [
         group('시작하기', 'Getting Started', [
           page('소개', 'Introduction', 'getting-started/introduction'),
