@@ -1,5 +1,11 @@
 # @spawn-ui/react
 
+## 0.4.2
+
+### Patch Changes
+
+- Meter: fills to the exact value (37.5 % stays 37.5 %, as spawn's HP bar draws it) and takes a `title` (spawn shows the context left on hover).
+
 ## 0.4.1
 
 ### Patch Changes
