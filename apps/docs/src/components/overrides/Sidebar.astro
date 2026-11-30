@@ -1,0 +1,32 @@
+---
+// spawn's left panel: only the current section's pages (as spawn's list holds only the sessions) (docs redesign, Task 1)
+import { sections } from '../../lib/nav'
+import SideList from './SideList.astro'
+const route = Astro.locals.starlightRoute
+const cur = sections(route.sidebar as any).find(s => s.current)
+// on a narrow window the top bar keeps only the sections and search: the language and GitHub live here
+const en = route.locale === 'en'
+const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+const path = Astro.url.pathname
+const rest = path.startsWith(`${base}/en/`) ? path.slice(`${base}/en`.length) : path.slice(base.length)
+const koHref = `${base}${rest}`
+const enHref = `${base}/en${rest}`
+---
+<div class="dsx-side">
+  {cur && <p class="dsx-side__title">{cur.label}</p>}
+  {cur && <SideList entries={cur.entries} />}
+  <div class="dsx-side__foot">
+    <a class="dsx-row" href={koHref} lang="ko" aria-current={en ? undefined : 'true'}>한국어</a>
+    <a class="dsx-row" href={enHref} lang="en" aria-current={en ? 'true' : undefined}>English</a>
+    <a class="dsx-row" href="https://github.com/DueStar/spawn-ui">GitHub</a>
+  </div>
+</div>
+<script>
+  // the current page's row in sight (as spawn keeps the chosen session in sight): only when it is below the panel's first screen
+  const row = document.querySelector<HTMLElement>('.dsx-side a[aria-current="page"]')
+  const pane = row?.closest<HTMLElement>('.sidebar-pane')
+  const inSight = () => { if (row && pane && row.offsetTop + row.offsetHeight > pane.clientHeight) pane.scrollTop = row.offsetTop - pane.clientHeight / 3 }
+  inSight()
+  // a narrow window: the panel is a closed popover at load (no size), so again when it opens
+  pane?.addEventListener('toggle', (e) => { if ((e as ToggleEvent).newState === 'open') inSight() })
+</script>

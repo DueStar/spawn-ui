@@ -1,11 +1,86 @@
-/* the site wears spawn's own colours (dark only), Pretendard for text */
-:root, :root[data-theme='light'] {
-  --sl-color-accent-low: #2b2410; --sl-color-accent: #f2c94c; --sl-color-accent-high: #f7d76c;
-  --sl-color-white: #d7dae3; --sl-color-gray-1: #d7dae3; --sl-color-gray-2: #a4a9b6; --sl-color-gray-3: #7d8291;
-  --sl-color-gray-4: #2c303b; --sl-color-gray-5: #1b1e26; --sl-color-gray-6: #14161c; --sl-color-black: #0b0c10;
+/* The docs site wears spawn's window (docs redesign): dark only, spawn's tokens, spawn's measures.
+   Starlight keeps the content, routing and search; its colours only point at spawn's tokens. */
+:root, :root[data-theme='light'], :root[data-theme='dark'] {
+  --sl-color-accent-low: var(--sel-bg); --sl-color-accent: var(--accent); --sl-color-accent-high: var(--accent-hover);
+  --sl-color-white: var(--ink); --sl-color-gray-1: var(--ink); --sl-color-gray-2: var(--ink-2); --sl-color-gray-3: var(--ink-3);
+  --sl-color-gray-4: var(--q-ink); --sl-color-gray-5: var(--card-2); --sl-color-gray-6: var(--card); --sl-color-black: var(--bg);
+  --sl-color-bg: var(--bg); --sl-color-bg-nav: var(--bg); --sl-color-bg-sidebar: var(--side-bg); --sl-color-bg-inline-code: var(--card-2);
+  --sl-color-hairline: var(--line); --sl-color-hairline-light: var(--line); --sl-color-hairline-shade: var(--line);
+  --sl-color-text: var(--ink); --sl-color-text-accent: var(--ink);
   --sl-font: 'Pretendard Variable', Pretendard, 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif;
+  /* spawn's measures */
+  --sl-nav-height: var(--head-h); --sl-sidebar-width: var(--side-w); --sl-nav-pad-x: 0px; --sl-nav-pad-y: 0px;
+  --sl-mobile-toc-height: 0rem; --sl-content-width: 100%; --sl-main-pad: 0;
 }
-.dsp-preview { margin: 1.25rem 0; border: 1px solid var(--line); border-radius: var(--r-l); overflow: hidden; }
+body { background: var(--bg); color: var(--ink); font-size: var(--t-ui); }
+
+/* ---- the top bar: spawn's .w-term-tabs (44px, a hairline under it) ---- */
+.dsx-head { display: flex; align-items: center; gap: 2px; height: 100%; padding: 0 8px 0 0; }
+.dsx-brand {
+  flex: none; display: inline-flex; align-items: center; gap: 8px; width: var(--side-w); box-sizing: border-box; height: 100%;
+  padding: 0 16px; border-right: 1px solid var(--line); background: var(--side-bg);
+  color: var(--ink); font-size: var(--t-name); font-weight: var(--w-head); text-decoration: none;
+}
+.dsx-brand__mark { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, var(--ink) 0 2px, transparent 2.5px), linear-gradient(var(--danger) 0 46%, var(--ink-3) 46% 54%, var(--ink) 54%); }
+.dsx-tabs { display: flex; gap: 2px; padding-left: 10px; min-width: 0; }
+.dsx-tab {
+  display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: var(--r-s);
+  color: var(--ink-3); font-size: var(--t-ui); text-decoration: none; white-space: nowrap; transition: color 0.12s, background-color 0.12s;
+}
+.dsx-tab:hover { color: var(--ink-2); background: var(--hover); }
+.dsx-tab--on, .dsx-tab--on:hover { color: var(--ink); background: var(--sel-bg); }
+.dsx-head__right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.dsx-lang .sp-segmented__item { text-decoration: none; }
+.dsx-lang .sp-segmented__item[aria-current] { background: var(--sel-bg); color: var(--ink); }
+.dsx-lang .sp-segmented__item:not([aria-current]):hover { color: var(--ink-2); }
+.dsx-icon { color: var(--ink-3); }
+.dsx-icon:hover { color: var(--ink); }
+.dsx-tab:focus-visible, .dsx-brand:focus-visible, .dsx-row:focus-visible, .dsx-lang .sp-segmented__item:focus-visible { outline: 2px solid var(--ink-2); outline-offset: -2px; }
+/* search: spawn's search field */
+.dsx-search button[data-open-modal] {
+  height: 26px; min-width: 200px; padding: 0 8px; gap: 6px; border: 1px solid var(--line); border-radius: var(--r-s);
+  background: var(--card); color: var(--ink-3); font-size: var(--t-meta);
+}
+.dsx-search button[data-open-modal]:hover { border-color: var(--line-hover); color: var(--ink-2); }
+
+/* ---- the left panel: spawn's .w-side on --side-bg ---- */
+.sidebar-content { padding: 10px 12px 24px; gap: 0; }
+.dsx-side { display: flex; flex-direction: column; gap: 1px; }
+.dsx-side__title { margin: 2px 4px 8px; color: var(--ink-3); font-size: var(--t-meta); }
+.dsx-group { display: flex; flex-direction: column; gap: 1px; margin-top: 10px; }
+.dsx-group__head { margin: 0 4px 4px; color: var(--ink-3); font-size: var(--t-meta); font-weight: var(--w-body); }
+.dsx-row {
+  position: relative; display: flex; align-items: center; min-height: 30px; padding: 0 10px; border-radius: var(--r-m);
+  color: var(--ink-2); font-size: var(--t-ui); text-decoration: none; transition: background-color 0.12s, color 0.12s;
+}
+.dsx-row:hover { background: var(--hover); color: var(--ink); }
+.dsx-row[aria-current='page'] { background: var(--row-sel-bg); color: var(--ink); font-weight: var(--w-name); }
+/* the chosen row's mark: spawn's one yellow, for the chosen thing */
+.dsx-row[aria-current='page']::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px; border-radius: 1px; background: var(--accent); }
+
+/* ---- the page: spawn's 40px session bar, then the reading column ---- */
+.dsx-main { min-width: 0; }
+.dsx-bar {
+  display: flex; align-items: center; gap: 8px; height: var(--sess-bar-h); box-sizing: border-box;
+  padding: 0 12px 0 32px; border-bottom: 1px solid var(--line); background: var(--bg);
+}
+.dsx-bar h1 { margin: 0; flex: none; font-size: var(--t-name); font-weight: var(--w-head); color: var(--ink); line-height: 1.3; }
+.dsx-bar__path { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-3); font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: var(--t-meta); }
+.dsx-bar__tools { margin-left: auto; align-self: center; display: flex; gap: 2px; }
+.dsx-read { max-width: var(--read-w); margin: 0 auto; padding: 0 32px; box-sizing: content-box; }
+.dsx-read:has(> .dsx-bar) { max-width: none; padding: 0; position: sticky; top: var(--head-h); z-index: 5; }
+/* a heading reached by a link or 이 페이지 sits under the bar, not behind it */
+html[data-theme] { scroll-padding-top: calc(var(--head-h) + var(--sess-bar-h) + 16px); }
+.dsx-read .sl-markdown-content { padding: 20px 0 40px; font-size: var(--t-prose); line-height: 1.7; color: var(--ink); }
+.dsx-read .sl-markdown-content :is(h2, h3) { color: var(--ink); font-weight: var(--w-head); }
+.dsx-read .sl-markdown-content h2 { font-size: var(--t-head); margin-top: 2em; }
+.dsx-read .sl-markdown-content h3 { font-size: var(--t-name); }
+.dsx-read .sl-markdown-content a { color: var(--ink); text-decoration-color: var(--line-hover); }
+.dsx-read .sl-markdown-content :not(pre) > code { padding: 1px 5px; border-radius: var(--r-xs); background: var(--card-2); font-size: calc(var(--t-prose) - 1px); }
+@media (max-width: 900px) { .dsx-read { padding: 0 16px; } .dsx-bar { padding-left: 16px; } }
+
+/* ---- previews (Preview.tsx) ---- */
+.dsp-preview { isolation: isolate; margin: 1.25rem 0; border: 1px solid var(--line); border-radius: var(--r-l); overflow: hidden; }
 .dsp-preview__bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px; border-bottom: 1px solid var(--line); background: var(--side-bg); }
 .dsp-preview__scales { display: flex; gap: 2px; }
 .dsp-preview__bar button { padding: 2px 7px; border: 0; border-radius: var(--r-s); background: none; color: var(--ink-3); font: inherit; font-size: 11px; cursor: pointer; }
@@ -14,3 +89,48 @@
 .dsp-preview__code { margin: 0; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--term-bg); font-size: 12px; overflow: auto; }
 .dsp-props, .dsp-tokens { font-size: 0.85rem; }
 .dsp-swatch { display: inline-block; width: 22px; height: 22px; border-radius: var(--r-s); border: 1px solid var(--line-hover); vertical-align: middle; }
+
+/* ---- the bar's tools and the page's foot (Task 3) ---- */
+.dsx-bar__nav { color: var(--ink-3); text-decoration: none; }
+.dsx-bar__nav:hover { color: var(--ink); }
+.dsx-bar__nav--off { opacity: 0.35; pointer-events: none; }
+.dsx-foot { display: flex; gap: 12px; align-items: center; min-height: 24px; margin: 8px 0 48px; padding-top: 12px; border-top: 1px solid var(--line); font-size: var(--t-meta); }
+.dsx-foot__link { display: inline-flex; align-items: baseline; gap: 8px; padding: 4px 8px; margin: 0 -8px; border-radius: var(--r-s); color: var(--ink-2); text-decoration: none; transition: background-color 0.12s, color 0.12s; }
+.dsx-foot__link:hover { background: var(--hover); color: var(--ink); }
+.dsx-foot__link:focus-visible { outline: 2px solid var(--ink-2); outline-offset: -2px; }
+.dsx-foot__link--next { margin-left: auto; }
+.dsx-foot__dir { color: var(--ink-3); }
+.dsx-read .sl-markdown-content :is(h2, h3):focus { outline: none; }
+
+/* ---- a middle window: the search folds to its icon, then the tabs to theirs, so nothing runs under the search (review) ---- */
+@media (max-width: 1240px) {
+  .dsx-search button[data-open-modal] { min-width: 0; width: 26px; padding: 0; justify-content: center; }
+  .dsx-search button[data-open-modal] > :not(svg) { display: none; }
+}
+@media (max-width: 1000px) {
+  .dsx-brand { width: auto; padding: 0 12px 0 14px; }
+  .dsx-tab { padding: 5px 8px; }
+  .dsx-tab__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* ---- a narrow window (Starlight folds its sidebar under 50rem): spawn folds its panel the same way (Task 4) ---- */
+.dsx-side__foot { display: none; }
+.sl-menu-button { -webkit-tap-highlight-color: transparent; }
+@media (max-width: 50rem) {
+  .dsx-head { padding-right: 44px; }
+  .dsx-brand { width: auto; padding: 0 6px 0 14px; border-right: 0; background: none; }
+  .dsx-tabs { padding-left: 2px; }
+  .dsx-tab { padding: 5px 8px; }
+  .dsx-tab__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .dsx-head__right > :not(.dsx-search) { display: none; }
+  .dsx-search button[data-open-modal] { min-width: 0; width: 26px; padding: 0; justify-content: center; }
+  .dsx-search button[data-open-modal] > :not(svg) { display: none; }
+  /* the menu button: spawn's 26px head icon, not a white disc */
+  .sl-menu-button.sl-menu-button { top: 9px; right: 8px; width: 26px; height: 26px; padding: 5px; border-radius: var(--r-s); background: transparent; color: var(--ink-3); box-shadow: none; }
+  .sl-menu-button.sl-menu-button:hover { background: var(--hover); color: var(--ink); }
+  .sl-menu-button.sl-menu-button:has(~ :popover-open) { background: var(--sel-bg); color: var(--ink); }
+  .sidebar-pane { background: var(--side-bg); animation: sp-panel-in 0.22s ease-out; }
+  .dsx-side__foot { display: flex; flex-direction: column; gap: 1px; margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .dsx-side__foot .dsx-row[aria-current]::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sidebar-pane { animation: none; } .dsx-tab, .dsx-row, .dsx-foot__link { transition: none; } }
