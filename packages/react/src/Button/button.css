@@ -18,6 +18,8 @@
 .sp-button--ghost.sp-button--md { border-color: var(--line); }
 .sp-button--ghost.sp-button--md:not(:disabled):hover { border-color: var(--line-hover); }
 /* a link takes the size and weight of the text it sits in (spawn .chat-link-btn: font inherit) */
-.sp-button--link { display: inline; min-height: 22px; padding: 0 2px; border: 0; border-radius: var(--r-xs); color: var(--ink-2); font: inherit; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.28); text-underline-offset: 3px; }
+.sp-button--link { display: inline; flex: 0 1 auto; min-height: 22px; padding: 0 2px; border: 0; border-radius: var(--r-xs); color: var(--ink-2); font: inherit; white-space: normal; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.28); text-underline-offset: 3px; }
+/* a disabled link keeps its colour, as spawn's .chat-link-btn does (while a change loads) */
+.sp-button--link:disabled { opacity: 1; }
 .sp-button--link.sp-button--xs, .sp-button--link.sp-button--sm, .sp-button--link.sp-button--md { min-height: 22px; padding: 0 2px; font-size: inherit; font-weight: inherit; }
 .sp-button--link:not(:disabled):hover { color: var(--ink); text-decoration-color: var(--ink); }
