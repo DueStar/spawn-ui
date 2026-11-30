@@ -1,4 +1,4 @@
-import { Terminal } from '@phosphor-icons/react'
+import { TerminalIcon as Terminal } from '@phosphor-icons/react/dist/csr/Terminal'
 import React from 'react'
 import { Icon } from '../Icon/Icon'
 

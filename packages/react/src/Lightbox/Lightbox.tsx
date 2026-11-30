@@ -1,4 +1,4 @@
-import { CaretRight } from '@phosphor-icons/react'
+import { CaretRightIcon as CaretRight } from '@phosphor-icons/react/dist/csr/CaretRight'
 import React from 'react'
 import { Dialog } from '../Dialog/Dialog'
 import { Icon } from '../Icon/Icon'

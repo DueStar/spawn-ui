@@ -1,4 +1,4 @@
-import { Globe } from '@phosphor-icons/react'
+import { GlobeIcon as Globe } from '@phosphor-icons/react/dist/csr/Globe'
 import React from 'react'
 import { Icon } from '../Icon/Icon'
 

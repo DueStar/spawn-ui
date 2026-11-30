@@ -1,4 +1,6 @@
-import { FolderOpen, Plus, Stack } from '@phosphor-icons/react'
+import { FolderOpenIcon as FolderOpen } from '@phosphor-icons/react/dist/csr/FolderOpen'
+import { PlusIcon as Plus } from '@phosphor-icons/react/dist/csr/Plus'
+import { StackIcon as Stack } from '@phosphor-icons/react/dist/csr/Stack'
 import React from 'react'
 import { Icon } from '../Icon/Icon'
 

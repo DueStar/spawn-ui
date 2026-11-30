@@ -1,6 +1,6 @@
 import { Menu as Base } from '@base-ui/react/menu'
 import type { Icon as PhosphorIcon } from '@phosphor-icons/react'
-import { Check } from '@phosphor-icons/react'
+import { CheckIcon as Check } from '@phosphor-icons/react/dist/csr/Check'
 import React from 'react'
 import { Icon } from '../Icon/Icon'
 import { usePortalContainer } from '../Portal'

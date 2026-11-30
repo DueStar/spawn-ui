@@ -1,5 +1,11 @@
 # @spawn-ui/react
 
+## 0.4.3
+
+### Patch Changes
+
+- Each icon from its own Phosphor module, never the package's index (which loads all 3000+ icons: a test in spawn importing one chat part went from 1 s to 15 s+). Nothing drawn changes.
+
 ## 0.4.2
 
 ### Patch Changes

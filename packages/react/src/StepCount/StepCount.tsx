@@ -1,4 +1,4 @@
-import { PawPrint } from '@phosphor-icons/react'
+import { PawPrintIcon as PawPrint } from '@phosphor-icons/react/dist/csr/PawPrint'
 import React from 'react'
 import { Icon } from '../Icon/Icon'
 

@@ -1,4 +1,6 @@
-import { CaretDown, CaretUp, X } from '@phosphor-icons/react'
+import { CaretDownIcon as CaretDown } from '@phosphor-icons/react/dist/csr/CaretDown'
+import { CaretUpIcon as CaretUp } from '@phosphor-icons/react/dist/csr/CaretUp'
+import { XIcon as X } from '@phosphor-icons/react/dist/csr/X'
 import React from 'react'
 import { isComposing } from '../composing'
 import { IconButton } from '../IconButton/IconButton'
