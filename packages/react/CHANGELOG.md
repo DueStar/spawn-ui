@@ -1,5 +1,11 @@
 # @spawn-ui/react
 
+## 0.4.5
+
+### Patch Changes
+
+- Button link: as spawn's chat link button — its words wrap, it may shrink in a row, and a disabled one keeps its colour.
+
 ## 0.4.4
 
 ### Patch Changes
