@@ -1,4 +1,4 @@
-import { ArrowUp } from '@phosphor-icons/react'
+import { ArrowUpIcon as ArrowUp } from '@phosphor-icons/react/dist/csr/ArrowUp'
 import React, { forwardRef, useImperativeHandle, useLayoutEffect, useRef } from 'react'
 import { isComposing } from '../composing'
 import { Icon } from '../Icon/Icon'

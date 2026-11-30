@@ -1,4 +1,6 @@
-import { ArrowClockwise, ArrowDown, Warning } from '@phosphor-icons/react'
+import { ArrowClockwiseIcon as ArrowClockwise } from '@phosphor-icons/react/dist/csr/ArrowClockwise'
+import { ArrowDownIcon as ArrowDown } from '@phosphor-icons/react/dist/csr/ArrowDown'
+import { WarningIcon as Warning } from '@phosphor-icons/react/dist/csr/Warning'
 import React from 'react'
 import { Icon } from '../Icon/Icon'
 

@@ -1,5 +1,5 @@
 import type { Icon as PhosphorIcon } from '@phosphor-icons/react'
-import { CaretRight } from '@phosphor-icons/react'
+import { CaretRightIcon as CaretRight } from '@phosphor-icons/react/dist/csr/CaretRight'
 import React from 'react'
 import { Icon } from '../Icon/Icon'
 

@@ -1,4 +1,4 @@
-import { X } from '@phosphor-icons/react'
+import { XIcon as X } from '@phosphor-icons/react/dist/csr/X'
 import React from 'react'
 import { Icon } from '../Icon/Icon'
 

@@ -1,5 +1,5 @@
 import { Dialog as Base } from '@base-ui/react/dialog'
-import { X } from '@phosphor-icons/react'
+import { XIcon as X } from '@phosphor-icons/react/dist/csr/X'
 import React from 'react'
 import { IconButton } from '../IconButton/IconButton'
 import { usePortalContainer } from '../Portal'

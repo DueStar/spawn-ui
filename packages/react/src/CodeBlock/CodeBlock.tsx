@@ -1,4 +1,4 @@
-import { Copy } from '@phosphor-icons/react'
+import { CopyIcon as Copy } from '@phosphor-icons/react/dist/csr/Copy'
 import React from 'react'
 import { Icon } from '../Icon/Icon'
 

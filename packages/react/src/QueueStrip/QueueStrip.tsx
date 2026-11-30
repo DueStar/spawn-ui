@@ -1,4 +1,4 @@
-import { CaretUp } from '@phosphor-icons/react'
+import { CaretUpIcon as CaretUp } from '@phosphor-icons/react/dist/csr/CaretUp'
 import React from 'react'
 import { Icon } from '../Icon/Icon'
 

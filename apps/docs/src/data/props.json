@@ -1940,6 +1940,13 @@
       "description": "hp: the context is full — the bar fades (spawn's hp-full)"
     },
     {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "Hover text (spawn's HP bar: the context left)"
+    },
+    {
       "name": "className",
       "type": "string",
       "required": false,

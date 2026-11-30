@@ -1,5 +1,23 @@
 # @spawn-ui/react
 
+## 0.4.4
+
+### Patch Changes
+
+- Button sm (a card's buttons): disabled fades to 0.5, as spawn's card buttons do (it was settings' 0.45).
+
+## 0.4.3
+
+### Patch Changes
+
+- Each icon from its own Phosphor module, never the package's index (which loads all 3000+ icons: a test in spawn importing one chat part went from 1 s to 15 s+). Nothing drawn changes.
+
+## 0.4.2
+
+### Patch Changes
+
+- Meter: fills to the exact value (37.5 % stays 37.5 %, as spawn's HP bar draws it) and takes a `title` (spawn shows the context left on hover).
+
 ## 0.4.1
 
 ### Patch Changes

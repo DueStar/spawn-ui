@@ -38,6 +38,9 @@ describe('Button', () => {
     expect(rule(c, '.sp-button--solid')).toMatch(/background:\s*var\(--ink\)/)
     expect(rule(c, '.sp-button--solid')).toMatch(/color:\s*var\(--accent-ink\)/)
   })
+  it("a disabled card button (sm) fades as spawn's card buttons do (0.5, not settings' 0.45)", () => {
+    expect(rule(css('Button', 'button.css'), '.sp-button--sm:disabled')).toMatch(/opacity: 0\.5;/)
+  })
 })
 
 describe('IconButton', () => {
