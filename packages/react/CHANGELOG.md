@@ -1,5 +1,11 @@
 # @spawn-ui/react
 
+## 0.4.4
+
+### Patch Changes
+
+- Button sm (a card's buttons): disabled fades to 0.5, as spawn's card buttons do (it was settings' 0.45).
+
 ## 0.4.3
 
 ### Patch Changes
