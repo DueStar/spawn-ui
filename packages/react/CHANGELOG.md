@@ -5,6 +5,7 @@
 - DragCard: 14px right of and 10px below the pointer by its own left/top (spawn's place), no transform (plan 5c).
 - ListHead: each mode's tooltip (`labels.compactTitle`, `labels.detailTitle`), as spawn's list head has them.
 - Launcher: `newTitle`, `newIcon` and `alts` (each with the app's own icon, label and tooltip) for spawn's three buttons beside the main one; the alt button inherits its font and spaces an icon and words by 6px, as spawn's.
+- UpdateButton: `icon`, `title`, `name` and `className`: the app's glyph, its longer tooltip, a name that says more than the words shown.
 
 ## 0.4.5
 

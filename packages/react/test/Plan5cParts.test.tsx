@@ -2,7 +2,7 @@
 import { render, screen } from '@testing-library/react'
 import React from 'react'
 import { describe, expect, it } from 'vitest'
-import { DragCard, Launcher, ListHead } from '../src'
+import { DragCard, Launcher, ListHead, UpdateButton } from '../src'
 import { css, rule } from './css'
 
 describe('DragCard (spawn Widget.tsx: left x + 14, top y + 10, no transform)', () => {
@@ -37,5 +37,18 @@ describe('Launcher (spawn: the main button\'s tooltip and icon, three buttons be
     alts[1].click(); main.click()
     expect(hit).toEqual(['tree', 'new'])
     expect(rule(css('Launcher', 'launcher.css'), '.sp-launcher__alt')).toMatchObject({ gap: '6px', font: 'inherit', width: '30px' })
+  })
+})
+
+describe('UpdateButton (spawn: its own glyphs, a tooltip with the versions)', () => {
+  it('the app\'s icon and tooltip; the words stay the name', () => {
+    render(<UpdateButton state="available" label="업데이트" icon={<i data-x="down" />} title={'업데이트 · 1.13.0 → 1.13.1'} onClick={() => {}} />)
+    const b = screen.getByRole('button', { name: '업데이트' })
+    expect(b.getAttribute('title')).toBe('업데이트 · 1.13.0 → 1.13.1')
+    expect(b.querySelector('[data-x="down"]')).not.toBeNull()
+  })
+  it('a name that says more than the words', () => {
+    render(<UpdateButton state="ready" label="재시작" name="재시작해서 적용" onClick={() => {}} />)
+    expect(screen.getByRole('button', { name: '재시작해서 적용' }).textContent).toBe('재시작')
   })
 })

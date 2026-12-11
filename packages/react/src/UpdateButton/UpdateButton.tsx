@@ -11,15 +11,22 @@ export interface UpdateButtonProps {
   /** The state in words (업데이트 · 받는 중 · 재시작 · 업데이트 실패) */
   label: string
   onClick(): void
+  /** The app's own glyph (default: an arrow down, a circle arrow when ready, a warning when failed) */
+  icon?: React.ReactNode
+  /** A longer tooltip (spawn: versions, the notes, the error); default the words */
+  title?: string
+  /** The name when it says more than the words shown (spawn: 재시작 shown, 재시작해서 적용 said) */
+  name?: string
+  className?: string
 }
 
 /** The update, in the chosen thing's yellow; every state says itself in words */
-export function UpdateButton({ state, progress, label, onClick }: UpdateButtonProps) {
+export function UpdateButton({ state, progress, label, onClick, icon, title, name, className }: UpdateButtonProps) {
   const pct = state === 'downloading' && progress !== undefined ? ` ${Math.round(Math.min(1, Math.max(0, progress)) * 100)}%` : ''
   const glyph = state === 'ready' ? ArrowClockwise : state === 'failed' ? Warning : ArrowDown
   return (
-    <button type="button" className={`sp-update sp-update--${state}`} aria-label={`${label}${pct}`} title={`${label}${pct}`} disabled={state === 'downloading'} onClick={onClick}>
-      <Icon icon={glyph} size={12} /><span>{label}{pct}</span>
+    <button type="button" className={`sp-update sp-update--${state}${className ? ` ${className}` : ''}`} aria-label={name ?? `${label}${pct}`} title={title ?? `${label}${pct}`} disabled={state === 'downloading'} onClick={onClick}>
+      {icon ?? <Icon icon={glyph} size={12} />}<span>{label}{pct}</span>
     </button>
   )
 }
