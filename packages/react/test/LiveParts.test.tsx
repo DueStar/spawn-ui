@@ -91,13 +91,14 @@ describe('UsageBars', () => {
   it('a grid of label · bar · % · reset (minmax(36px, max-content) 1fr 30px 74px, gaps 10 / 7, 9px 12px)', () => {
     render(<UsageBars limits={limits} />)
     expect(screen.getAllByRole('meter').length).toBe(3)
-    expect(screen.getByText('46%')).toBeTruthy()
+    expect([...document.querySelectorAll('.sp-usage__pct')].map(e => e.textContent)).toEqual(['46%', '82%', '95%'])
     expect(rule(css('UsageBars', 'usage-bars.css'), '.sp-usage')).toMatchObject({ 'grid-template-columns': 'minmax(36px, max-content) minmax(0, 1fr) 30px 74px', 'column-gap': '10px', 'row-gap': '7px', padding: '9px 12px' })
   })
   it('tones at spawn\'s thresholds: amber from 80 %, red from 90 % (the % words too)', () => {
     render(<UsageBars limits={limits} />)
-    expect(screen.getByText('82%').className).toContain('sp-usage__pct--warn')
-    expect(screen.getByText('95%').className).toContain('sp-usage__pct--danger')
+    const pcts = document.querySelectorAll('.sp-usage__pct')
+    expect(pcts[1].className).toContain('sp-usage__pct--warn')
+    expect(pcts[2].className).toContain('sp-usage__pct--danger')
     const c = css('UsageBars', 'usage-bars.css')
     expect(rule(c, '.sp-usage__pct--warn').color).toBe('var(--amber)')
     expect(rule(c, '.sp-usage__pct--danger').color).toBe('var(--red-text)')

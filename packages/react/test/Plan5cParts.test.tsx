@@ -2,7 +2,7 @@
 import { render, screen } from '@testing-library/react'
 import React from 'react'
 import { describe, expect, it } from 'vitest'
-import { Account, DragCard, Launcher, ListHead, UpdateButton } from '../src'
+import { Account, DragCard, Launcher, ListHead, UpdateButton, UsageBars, UsageRow } from '../src'
 import { css, rule } from './css'
 
 describe('DragCard (spawn Widget.tsx: left x + 14, top y + 10, no transform)', () => {
@@ -65,5 +65,32 @@ describe('Account (spawn: its tooltips, the letter as written, a Google photo wi
   it('signed out: the sign-in tooltip', () => {
     render(<Account signInLabel="로그인" signInTitle="Google로 로그인" onSignIn={() => {}} />)
     expect(screen.getByRole('button', { name: '로그인' }).getAttribute('title')).toBe('Google로 로그인')
+  })
+})
+
+describe('UsageRow / UsageBars (spawn\'s Limit and its cards)', () => {
+  it('a number: rounded, a small %, the bar at least 2 %, the reset as given with its tooltip', () => {
+    render(<UsageRow label="5시간" value={0.4} reset="↻ 16:20" resetTitle="리셋 시각" />)
+    expect(document.querySelector('.sp-usage__pct')!.innerHTML).toBe('0<small>%</small>')
+    expect((document.querySelector('.sp-meter__fill') as HTMLElement).style.width).toBe('2%')
+    const r = document.querySelector('.sp-usage__reset')!
+    expect(r.textContent).toBe('↻ 16:20'); expect(r.getAttribute('title')).toBe('리셋 시각')
+  })
+  it('null: never heard, a dash, no shimmer; undefined: on its way, the bar the whole row', () => {
+    const { rerender } = render(<UsageRow label="주간" value={null} reset={null} />)
+    expect(document.querySelector('.sp-usage__row--none .sp-usage__pct')!.textContent).toBe('—')
+    rerender(<UsageRow label="주간" value={undefined} />)
+    expect(document.querySelector('.sp-usage__row--loading')).not.toBeNull()
+    const c = css('UsageBars', 'usage-bars.css')
+    expect(rule(c, '.sp-usage__row--loading .sp-meter')['grid-column']).toBe('2 / -1')
+    expect(rule(c, '.sp-usage__pct small')).toMatchObject({ font: 'inherit', margin: '0' })
+  })
+  it('the card: a section with the opener\'s props, the accounts\' columns, the idle word before the hint', () => {
+    const { rerender } = render(<UsageBars as="section" accounts role="button" tabIndex={0} data-opens="usage" aria-label="사용량 자세히 보기"><UsageRow label="5시간" value={10} /></UsageBars>)
+    const s = document.querySelector('section.sp-usage.sp-usage--accounts')!
+    expect(s.getAttribute('data-opens')).toBe('usage'); expect(s.getAttribute('role')).toBe('button')
+    expect(rule(css('UsageBars', 'usage-bars.css'), '.sp-usage--accounts')['grid-template-columns']).toBe('minmax(30px, max-content) minmax(0, 1fr) 32px 46px')
+    rerender(<UsageBars as="section" idle="세션을 열면 보여요" idleLabel="사용량" />)
+    expect([...document.querySelector('.sp-usage--idle')!.children].map(e => e.className)).toEqual(['sp-usage__label', 'sp-usage__hint'])
   })
 })
