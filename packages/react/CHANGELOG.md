@@ -3,6 +3,7 @@
 ## 0.5.0
 
 - DragCard: 14px right of and 10px below the pointer by its own left/top (spawn's place), no transform (plan 5c).
+- ListHead: each mode's tooltip (`labels.compactTitle`, `labels.detailTitle`), as spawn's list head has them.
 
 ## 0.4.5
 
