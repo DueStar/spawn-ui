@@ -58,7 +58,9 @@ Each task has the same steps:
 | 11 | Rail | `src/Widget.tsx` folded rail | `Rail` | add the two vertical usage bars first |
 | 12 | SessionRow | `src/Widget.tsx` session rows (간략 / 상세 / widget) | `SessionRow` (+ `ListRow`) | last: most flows (`keyboard`, `session-order`, `box-drag`, `deck-drag-out`, `tabs-gone`, `quick-jump`); keep the nested-button structure |
 
-Moved out of 5c: TextSizeControl → 5f (it is a Menu), QueueStrip → 5e (it is chat).
+Moved out of 5c: TextSizeControl → 5f (it is a Menu), QueueStrip → 5e (it is chat), ResizeHandle → a step of its own after 5c (2026-12-12).
+
+ResizeHandle, why: the gap is how it behaves, not how it looks. spawn's side edge sets the width from the pointer's place, paints it live outside React state, clamps it to the window, steps 16px and puts it back on cancel; the split view's PaneEdge works in fractions and catches on the even split (snapEdge). spawn-ui's is a controlled value moved by the pointer's travel between fixed bounds. Mapping one onto the other would change how a drag feels, which the pixel compare cannot see. Its own step: spawn-ui learns the app's model first (a position mode, a snap callback), proven by the flows `side-resize` and the split-view pane flows.
 
 ## Review focus
 

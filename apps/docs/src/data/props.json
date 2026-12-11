@@ -29,6 +29,27 @@
       "description": "Opens the account card (signed in)"
     },
     {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "The avatar's tooltip (default: name · email); spawn: the email and the last sync"
+    },
+    {
+      "name": "initial",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "The letter when there is no photo (default: the name's first, upper-cased); spawn: as written"
+    },
+    {
+      "name": "signInTitle",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "The sign-in button's tooltip"
+    },
+    {
       "name": "className",
       "type": "string",
       "required": false,
@@ -1450,6 +1471,20 @@
       "description": ""
     },
     {
+      "name": "newTitle",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "The main button's tooltip"
+    },
+    {
+      "name": "newIcon",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "The main button's icon (default: a plus)"
+    },
+    {
       "name": "folderLabel",
       "type": "string",
       "required": false,
@@ -1476,6 +1511,13 @@
       "required": false,
       "default": null,
       "description": ""
+    },
+    {
+      "name": "alts",
+      "type": "LauncherAlt[]",
+      "required": false,
+      "default": null,
+      "description": "The buttons beside the main one, in order, in place of folder and resume (spawn: folder, worktree, resume)"
     },
     {
       "name": "className",
@@ -1648,10 +1690,10 @@
     },
     {
       "name": "labels",
-      "type": "{ compact: string; detail: string; group: string; }",
+      "type": "{ compact: string; detail: string; group: string; compactTitle?: string | undefined; detailTitle?: string | undefined; }",
       "required": true,
       "default": null,
-      "description": ""
+      "description": "compactTitle / detailTitle: each option's tooltip (spawn: 한 줄씩 (많이 보기) · 이름·상태·컨텍스트·모델까지)"
     },
     {
       "name": "actions",
@@ -3816,15 +3858,87 @@
       "required": true,
       "default": null,
       "description": ""
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "The app's own glyph (default: an arrow down, a circle arrow when ready, a warning when failed)"
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "A longer tooltip (spawn: versions, the notes, the error); default the words"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "The name when it says more than the words shown (spawn: 재시작 shown, 재시작해서 적용 said)"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": ""
+    }
+  ],
+  "UsageRow": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "number | null | undefined",
+      "required": true,
+      "default": null,
+      "description": "0–100 used · undefined: on its way (the bar shimmers across the row) · null: never heard (an empty bar and a dash)"
+    },
+    {
+      "name": "reset",
+      "type": "string | null",
+      "required": false,
+      "default": null,
+      "description": "When it resets, as shown (spawn: ↻ 16:20); empty: nothing"
+    },
+    {
+      "name": "resetTitle",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "The reset's tooltip"
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": ""
     }
   ],
   "UsageBars": [
     {
       "name": "limits",
       "type": "UsageLimit[]",
-      "required": true,
-      "default": null,
-      "description": ""
+      "required": false,
+      "default": "[]",
+      "description": "The rows, from numbers (0–1); or give `children` (UsageRow) instead"
     },
     {
       "name": "loading",
@@ -3839,6 +3953,27 @@
       "required": false,
       "default": null,
       "description": "Before any session: this hint instead"
+    },
+    {
+      "name": "idleLabel",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "The quiet word before the hint (spawn: 사용량)"
+    },
+    {
+      "name": "accounts",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Several accounts, one card each: tighter columns so the bars stay long and line up from card to card"
+    },
+    {
+      "name": "as",
+      "type": "\"section\" | \"div\"",
+      "required": false,
+      "default": "div",
+      "description": "The element (spawn: a section of the side panel)"
     },
     {
       "name": "className",

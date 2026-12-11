@@ -14,6 +14,12 @@ The plan's limits: label, bar, %, reset.
 
 <PropsTable of="UsageBars" lang="en" />
 
+## Row by row: UsageRow
+
+When each account has its own card, or a row's numbers have not come yet, give `UsageRow`s as `children` instead of `limits`. The value is 0–100; `undefined` is on its way (the bar takes the row and shimmers), `null` was never heard (an empty bar and a dash).
+
+<PropsTable of="UsageRow" lang="en" />
+
 ## Accessibility
 
 Amber from 80 %, red from 90 %, the % in words too.

@@ -14,6 +14,12 @@ import PropsTable from '../../../../components/PropsTable.astro'
 
 <PropsTable of="UsageBars" />
 
+## 한 줄씩: UsageRow
+
+계정마다 카드가 따로 있거나 아직 숫자가 오지 않은 줄이 섞이면, `limits` 대신 `UsageRow`를 `children`으로 넣어요. 값은 0–100이에요. `undefined`면 숫자를 기다리는 중이라 막대가 줄 전체에서 반짝이고, `null`이면 한 번도 들은 적 없는 계정이라 빈 막대와 —를 보여 줘요.
+
+<PropsTable of="UsageRow" />
+
 ## 접근성
 
 80%부터 주황, 90%부터 빨강. %도 같은 색으로 글로 보여요.
