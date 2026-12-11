@@ -3,4 +3,4 @@
 .sp-launcher__main { flex: 1; min-width: 0; display: inline-flex; align-items: center; justify-content: flex-start; gap: 8px; min-height: 34px; padding: 7px 8px; font: inherit; font-size: var(--t-ui); font-weight: var(--w-body); color: var(--ink-2); background: none; border: 0; border-radius: var(--r-s); cursor: pointer; }
 .sp-launcher__alt { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 30px; font: inherit; color: var(--ink-3); background: none; border: 0; border-radius: var(--r-s); cursor: pointer; }
 .sp-launcher__main:hover, .sp-launcher__alt:hover { background: var(--hover); color: var(--ink); }
-.sp-launcher__main:focus-visible, .sp-launcher__alt:focus-visible { outline: 2px solid var(--ink-2); outline-offset: -2px; }
+.sp-launcher__main:focus-visible, .sp-launcher__alt:focus-visible { outline: 2px solid var(--ink-2); outline-offset: 1px; }
