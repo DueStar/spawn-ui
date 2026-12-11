@@ -2,7 +2,7 @@
 import { render, screen } from '@testing-library/react'
 import React from 'react'
 import { describe, expect, it } from 'vitest'
-import { DragCard, Launcher, ListHead, UpdateButton } from '../src'
+import { Account, DragCard, Launcher, ListHead, UpdateButton } from '../src'
 import { css, rule } from './css'
 
 describe('DragCard (spawn Widget.tsx: left x + 14, top y + 10, no transform)', () => {
@@ -50,5 +50,20 @@ describe('UpdateButton (spawn: its own glyphs, a tooltip with the versions)', ()
   it('a name that says more than the words', () => {
     render(<UpdateButton state="ready" label="재시작" name="재시작해서 적용" onClick={() => {}} />)
     expect(screen.getByRole('button', { name: '재시작해서 적용' }).textContent).toBe('재시작')
+  })
+})
+
+describe('Account (spawn: its tooltips, the letter as written, a Google photo without a referrer)', () => {
+  it('signed in: the given tooltip and letter; the photo sends no referrer', () => {
+    const { rerender } = render(<Account user={{ name: 'chan' }} title="a@b.c · 10:00 동기화" initial="c" signInLabel="로그인" onSignIn={() => {}} />)
+    const b = screen.getByRole('button', { name: 'chan' })
+    expect(b.getAttribute('title')).toBe('a@b.c · 10:00 동기화')
+    expect(b.textContent).toBe('c')
+    rerender(<Account user={{ name: 'chan', photo: 'https://x/p.png' }} signInLabel="로그인" onSignIn={() => {}} />)
+    expect(document.querySelector('.sp-account__avatar img')!.getAttribute('referrerpolicy')).toBe('no-referrer')
+  })
+  it('signed out: the sign-in tooltip', () => {
+    render(<Account signInLabel="로그인" signInTitle="Google로 로그인" onSignIn={() => {}} />)
+    expect(screen.getByRole('button', { name: '로그인' }).getAttribute('title')).toBe('Google로 로그인')
   })
 })
