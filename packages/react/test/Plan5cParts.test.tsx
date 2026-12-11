@@ -2,7 +2,7 @@
 import { render, screen } from '@testing-library/react'
 import React from 'react'
 import { describe, expect, it } from 'vitest'
-import { DragCard, ListHead } from '../src'
+import { DragCard, Launcher, ListHead } from '../src'
 import { css, rule } from './css'
 
 describe('DragCard (spawn Widget.tsx: left x + 14, top y + 10, no transform)', () => {
@@ -20,5 +20,22 @@ describe('ListHead (spawn Widget.tsx list head)', () => {
     render(<ListHead mode="detail" onMode={() => {}} labels={{ compact: '간략', detail: '상세', group: '목록 보기', compactTitle: '한 줄씩 (많이 보기)', detailTitle: '이름·상태·컨텍스트·모델까지' }} />)
     expect(screen.getByRole('button', { name: '간략' }).getAttribute('title')).toBe('한 줄씩 (많이 보기)')
     expect(screen.getByRole('button', { name: '상세' }).getAttribute('title')).toBe('이름·상태·컨텍스트·모델까지')
+  })
+})
+
+describe('Launcher (spawn: the main button\'s tooltip and icon, three buttons beside it with the app\'s icons)', () => {
+  it('alts in order, each named and with its tooltip; the main one titled; spawn\'s alt font (inherit, gap 6; its 14px only sized words the icon-only alts never hold)', () => {
+    const hit: string[] = []
+    render(<Launcher newLabel="새로운 세션 시작하기" newTitle="문서 폴더에서 새 Claude 세션" newIcon={<i data-x="plus" />} onNew={() => hit.push('new')}
+      alts={[{ label: '다른 폴더에서 새 세션', icon: <i />, onClick: () => hit.push('folder') }, { label: '작업 폴더 나눠서 새 세션', title: '긴 설명', icon: <i />, onClick: () => hit.push('tree') }, { label: '예전 세션 이어하기', title: '예전 세션 골라서 이어하기', icon: <i />, onClick: () => hit.push('resume') }]} />)
+    const main = screen.getByRole('button', { name: '새로운 세션 시작하기' })
+    expect(main.getAttribute('title')).toBe('문서 폴더에서 새 Claude 세션')
+    expect(main.querySelector('[data-x="plus"]')).not.toBeNull()
+    const alts = [...document.querySelectorAll('.sp-launcher__alt')] as HTMLElement[]
+    expect(alts.map(a => a.getAttribute('aria-label'))).toEqual(['다른 폴더에서 새 세션', '작업 폴더 나눠서 새 세션', '예전 세션 이어하기'])
+    expect(alts.map(a => a.getAttribute('title'))).toEqual(['다른 폴더에서 새 세션', '긴 설명', '예전 세션 골라서 이어하기'])
+    alts[1].click(); main.click()
+    expect(hit).toEqual(['tree', 'new'])
+    expect(rule(css('Launcher', 'launcher.css'), '.sp-launcher__alt')).toMatchObject({ gap: '6px', font: 'inherit', width: '30px' })
   })
 })
