@@ -2,7 +2,7 @@
 import { render, screen } from '@testing-library/react'
 import React from 'react'
 import { describe, expect, it } from 'vitest'
-import { Account, DragCard, Launcher, ListHead, UpdateButton, UsageBars, UsageRow } from '../src'
+import { Account, DragCard, Launcher, ListHead, PaneHead, UpdateButton, UsageBars, UsageRow } from '../src'
 import { css, rule } from './css'
 
 describe('DragCard (spawn Widget.tsx: left x + 14, top y + 10, no transform)', () => {
@@ -92,5 +92,17 @@ describe('UsageRow / UsageBars (spawn\'s Limit and its cards)', () => {
     expect(rule(css('UsageBars', 'usage-bars.css'), '.sp-usage--accounts')['grid-template-columns']).toBe('minmax(30px, max-content) minmax(0, 1fr) 32px 46px')
     rerender(<UsageBars as="section" idle="세션을 열면 보여요" idleLabel="사용량" />)
     expect([...document.querySelector('.sp-usage--idle')!.children].map(e => e.className)).toEqual(['sp-usage__label', 'sp-usage__hint'])
+  })
+})
+
+describe('PaneHead (spawn: a ref, its width, the slide, the press)', () => {
+  it('passes the ref, style and handlers to its element', () => {
+    const ref = React.createRef<HTMLDivElement>()
+    let pressed = 0
+    render(<PaneHead ref={ref} on className="w-pane-head lifted" style={{ flex: '0 0 50.0000%' }} onPointerDown={() => { pressed++ }}><span>s</span></PaneHead>)
+    expect(ref.current!.className).toBe('sp-pane-head sp-pane-head--on w-pane-head lifted')
+    expect(ref.current!.style.flex).toBe('0 0 50%')
+    ref.current!.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))
+    expect(pressed).toBe(1)
   })
 })
