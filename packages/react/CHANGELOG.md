@@ -1,5 +1,9 @@
 # @spawn-ui/react
 
+## 0.5.0
+
+- DragCard: 14px right of and 10px below the pointer by its own left/top (spawn's place), no transform (plan 5c).
+
 ## 0.4.5
 
 ### Patch Changes
