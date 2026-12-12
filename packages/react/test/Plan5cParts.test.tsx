@@ -51,6 +51,10 @@ describe('UpdateButton (spawn: its own glyphs, a tooltip with the versions)', ()
     render(<UpdateButton state="ready" label="재시작" name="재시작해서 적용" onClick={() => {}} />)
     expect(screen.getByRole('button', { name: '재시작해서 적용' }).textContent).toBe('재시작')
   })
+  it('icon null: words only', () => {
+    render(<UpdateButton state="available" label="업데이트" icon={null} onClick={() => {}} />)
+    expect(screen.getByRole('button', { name: '업데이트' }).querySelector('svg')).toBeNull()
+  })
 })
 
 describe('Account (spawn: its tooltips, the letter as written, a Google photo without a referrer)', () => {
