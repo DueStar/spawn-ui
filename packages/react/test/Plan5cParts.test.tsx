@@ -2,7 +2,7 @@
 import { render, screen } from '@testing-library/react'
 import React from 'react'
 import { describe, expect, it, vi } from 'vitest'
-import { Account, AppHeader, DragCard, Rail, RailButton, Launcher, ListHead, PaneHead, SessionHeader, TopBar, UpdateButton, UsageBars, UsageRow } from '../src'
+import { Account, AppHeader, DragCard, Rail, RailButton, SessionRow, Launcher, ListHead, PaneHead, SessionHeader, TopBar, UpdateButton, UsageBars, UsageRow } from '../src'
 import { fireEvent } from '@testing-library/react'
 import { css, rule } from './css'
 
@@ -187,5 +187,47 @@ describe('Rail (spawn: the sessions column, the usage bars, element props on the
     const c = css('Rail', 'rail.css')
     expect(rule(c, '.sp-rail__sessions')).toMatchObject({ 'overflow-y': 'auto', 'min-height': '0', gap: '6px' })
     expect(rule(c, '.sp-rail__bar')).toMatchObject({ width: '3px', 'border-radius': '2px' })
+  })
+})
+
+describe('SessionRow (spawn: the app may own the row; the × it keeps; slots for its own pill, tag and field)', () => {
+  const base = { name: '로그인 고치기', mood: 'needs-you' as const, moodLabel: '확인 필요', picture: <img className="pic" alt="" /> }
+  it('without onOpen the app owns the row: no role, no keys; element props and a ref pass', () => {
+    const ref = React.createRef<HTMLDivElement>()
+    render(<SessionRow {...base} ref={ref} data-sid="s1" className="w-row" />)
+    const r = ref.current!
+    expect(r.getAttribute('role')).toBeNull(); expect(r.getAttribute('tabindex')).toBeNull()
+    expect(r.getAttribute('data-sid')).toBe('s1'); expect(r.className).toContain('w-row')
+    expect(r.querySelector('.sp-session-row__head')!.firstElementChild!.className).toBe('pic')
+  })
+  it('the app\'s status, tag and rename field; a null status draws none', () => {
+    const { container, rerender } = render(<SessionRow {...base} state={<b className="st" />} badge={<i className="tag" />} rename={<input className="sp-session-row__rename" />} />)
+    const l1 = container.querySelector('.sp-session-row__line1')!
+    expect([...l1.children].map(e => e.className)).toEqual(['sp-session-row__rename', 'tag', 'st'])
+    rerender(<SessionRow {...base} state={null} nameTitle={null} />)
+    expect(container.querySelector('.sp-pill')).toBeNull()
+    expect(container.querySelector('.sp-session-row__name')!.getAttribute('title')).toBeNull()
+  })
+  it('controlled ×: each press calls onClose, the label stays unless a name is given, leaving cancels', () => {
+    const onClose = vi.fn(), onCloseCancel = vi.fn()
+    render(<SessionRow {...base} onClose={onClose} onCloseCancel={onCloseCancel} closing closeLabel="세션 닫기" closeConfirmLabel="닫기" closeConfirmName="세션 닫기" closeConfirmHint="한 번 더" />)
+    const x = screen.getByRole('button', { name: '세션 닫기' })
+    expect(x.textContent).toBe('닫기'); expect(x.getAttribute('title')).toBe('한 번 더')
+    fireEvent.click(x); expect(onClose).toHaveBeenCalledTimes(1)
+    fireEvent.mouseLeave(x); expect(onCloseCancel).toHaveBeenCalledTimes(1)
+  })
+  it('compact: the tick from the HP (faded when not known), the × in the dot\'s place only from keyboard focus', () => {
+    const { container } = render(<SessionRow {...base} compact hp={1} hpFull onClose={() => {}} />)
+    expect(container.querySelector('.sp-session-row__tick')!.className).toBe('sp-session-row__tick sp-session-row__tick--ok sp-session-row__tick--full')
+    const c = css('SessionRow', 'session-row.css')
+    expect(c).toContain('.sp-session-row--compact:is(:focus-visible, :has(.sp-session-row__close:focus-visible)) .sp-session-row__state > .sp-session-row__close')
+    expect(c).not.toContain('__state:focus-within')
+    expect(rule(c, '.sp-session-row__close:focus-visible')['outline-offset']).toBe('1px')
+    expect(rule(c, '.sp-session-row--compact .sp-session-row__close:focus-visible')['outline-offset']).toBe('-2px')
+  })
+  it('detailed: titles on Lv, tool, branch, helpers, model; the meter and number carry the HP words', () => {
+    render(<SessionRow {...base} lv={3} lvTitle="lv" tool="Codex" toolTitle="tool" branch="b" branchTitle="br" helpers={<img alt="" />} helpersTitle="h" hp={0.5} hpTitle="남은 50%" model="Opus" modelTitle="m" tokens="—" />)
+    for (const [t, sel] of [['lv', '__lv'], ['tool', '__tool'], ['br', '__branch'], ['h', '__helpers'], ['m', '__model'], ['남은 50%', '__num']]) expect(document.querySelector(`.sp-session-row${sel}`)!.getAttribute('title')).toBe(t)
+    expect(screen.getByRole('meter').getAttribute('title')).toBe('남은 50%')
   })
 })

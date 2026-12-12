@@ -61,7 +61,7 @@ describe('SessionRow — detailed', () => {
   it('the picture hops while it waits on you, not otherwise', () => {
     const { rerender } = render(<SessionRow {...base()} />)
     expect(document.querySelector('.sp-session-row')?.className).toContain('sp-session-row--needs-you')
-    expect(rule(c(), '.sp-session-row--needs-you .sp-session-row__picture > *')['animation']).toBe('sp-mon-hop 1.2s cubic-bezier(.3, .7, .4, 1) infinite')
+    expect(rule(c(), '.sp-session-row--needs-you .sp-session-row__head > :first-child')['animation']).toBe('sp-mon-hop 1.2s cubic-bezier(.3, .7, .4, 1) infinite')
     rerender(<SessionRow {...base({ mood: 'working', moodLabel: '일하는 중' })} />)
     expect(document.querySelector('.sp-session-row')?.className).not.toContain('needs-you')
   })
