@@ -10,6 +10,7 @@
 - UsageRow (new): spawn's one limit row — 0–100, `undefined` on its way (the bar takes the row and shimmers), `null` never heard (a dash); a small %, the bar at least 2 %, the reset as given with its tooltip. UsageBars: `children` (rows), `accounts` (tighter columns), `idleLabel`, `as="section"` and any element props (the opener's); the shimmer at spawn's 10 %.
 - PaneHead: takes a ref and any element props (spawn: its width, the slide's transform, the press that drags the pane).
 - UpdateButton: `icon={null}` shows the words only.
+- SessionHeader as spawn's: `bare` (the head only, any element props), `tabs` (two or more: the tab row; the one in view keeps the name and branch), `rename` (its own field), `remote` and `account` (in spawn's order: tools → 원격 → flip → account → ×), `nameTitle`, `branchTitle`, `closeTitle`, an app-kept `closing` with `onCloseCancel` and `closeConfirmName`; the tools' gap 2px and 6px after, the container only while the tools are in, the mid-bar line only for the head's own words.
 - Launcher: its focus ring 1px outside, as spawn's buttons have it.
 
 ## 0.4.5

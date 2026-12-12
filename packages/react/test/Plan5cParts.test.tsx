@@ -1,8 +1,9 @@
 /** Plan 5c: what spawn's left panel and headers need, as spawn draws them today (spawn 1.13.x) */
 import { render, screen } from '@testing-library/react'
 import React from 'react'
-import { describe, expect, it } from 'vitest'
-import { Account, DragCard, Launcher, ListHead, PaneHead, UpdateButton, UsageBars, UsageRow } from '../src'
+import { describe, expect, it, vi } from 'vitest'
+import { Account, DragCard, Launcher, ListHead, PaneHead, SessionHeader, UpdateButton, UsageBars, UsageRow } from '../src'
+import { fireEvent } from '@testing-library/react'
 import { css, rule } from './css'
 
 describe('DragCard (spawn Widget.tsx: left x + 14, top y + 10, no transform)', () => {
@@ -108,5 +109,45 @@ describe('PaneHead (spawn: a ref, its width, the slide, the press)', () => {
     expect(ref.current!.style.flex).toBe('0 0 50%')
     ref.current!.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))
     expect(pressed).toBe(1)
+  })
+})
+
+describe('SessionHeader (spawn: tabs, its rename field, the app-kept close, 원격 and the account, bare)', () => {
+  it('order: words, spacer, tools, remote, lens, account, ×; bare: the head only, with its props', () => {
+    render(<SessionHeader bare className="w-sess-head" title="C:/w" picture={<i />} name="n" nameTitle="더블클릭" branch="main" branchTitle="git 브랜치" project="p"
+      tools={<b data-k="tools" />} remote={<b data-k="remote" />} lens={<b data-k="lens" />} account={<b data-k="acct" />} onClose={() => {}} closeLabel="세션 닫기" />)
+    const head = document.querySelector('.sp-session-header__head')!
+    expect(document.querySelector('.sp-session-header')).toBeNull()
+    expect(head.className).toBe('sp-session-header__head w-sess-head'); expect(head.getAttribute('title')).toBe('C:/w')
+    expect([...head.children].map(e => e.getAttribute('data-k') ?? e.className)).toEqual(['sp-session-header__pic', 'sp-session-header__name', 'sp-session-header__branch', 'sp-session-header__project', 'sp-session-header__spacer', 'sp-session-header__tools', 'remote', 'lens', 'acct', 'sp-session-header__close'])
+    expect(screen.getByText('n').getAttribute('title')).toBe('더블클릭')
+  })
+  it('the app keeps the asking: its words, its name, a leave cancels', () => {
+    const cancel = vi.fn(), close = vi.fn()
+    render(<SessionHeader bare picture={null} name="n" closing onClose={close} onCloseCancel={cancel} closeLabel="세션 닫기" closeConfirmLabel="닫기" closeConfirmName="세션 닫기" closeConfirmHint="한 번 더" />)
+    const x = screen.getByRole('button', { name: '세션 닫기' })
+    expect(x.textContent).toBe('닫기'); expect(x.getAttribute('title')).toBe('한 번 더')
+    fireEvent.mouseLeave(x); expect(cancel).toHaveBeenCalledTimes(1)
+    fireEvent.click(x); expect(close).toHaveBeenCalledTimes(1)
+  })
+  it('the rename field: Enter keeps, Escape leaves', () => {
+    const keep = vi.fn(), leave = vi.fn()
+    render(<SessionHeader bare picture={null} name="n" rename={{ value: 'old', label: '세션 이름 바꾸기', maxLength: 40, onCommit: keep, onCancel: leave }} />)
+    const f = screen.getByRole('textbox', { name: '세션 이름 바꾸기' }) as HTMLInputElement
+    expect(f.value).toBe('old'); expect(f.maxLength).toBe(40)
+    fireEvent.keyDown(f, { key: 'Escape' }); expect(leave).toHaveBeenCalled()
+    fireEvent.keyDown(f, { key: 'Enter' }); expect(keep).toHaveBeenCalledWith('old')
+  })
+  it('tabs: the one in view keeps its name and branch; another selects, its × closes it alone', () => {
+    const sel = vi.fn(), shut = vi.fn()
+    render(<SessionHeader bare picture={null} name="a" branch="main" tabsLabel="세션 탭" tabs={[
+      { id: 'a', on: true, picture: null, name: 'a', closeLabel: '탭 닫기' },
+      { id: 'b', picture: null, name: 'b', mood: 'working', onSelect: sel, onClose: shut, closeLabel: '탭 닫기: b' }]} />)
+    expect(screen.getByRole('tablist', { name: '세션 탭' })).toBeTruthy()
+    const b = document.querySelector('[data-sid="b"]')!
+    expect(b.className).toBe('sp-session-header__tab sp-session-header__tab--working')
+    fireEvent.click(screen.getByRole('button', { name: '탭 닫기: b' })); expect(shut).toHaveBeenCalled(); expect(sel).not.toHaveBeenCalled()
+    fireEvent.keyDown(b, { key: 'Enter' }); expect(sel).toHaveBeenCalled()
+    expect(document.querySelector('.sp-session-header__tab--on .sp-session-header__branch')!.textContent).toBe('main')
   })
 })
