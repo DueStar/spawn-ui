@@ -2,7 +2,7 @@
 import { render, screen } from '@testing-library/react'
 import React from 'react'
 import { describe, expect, it, vi } from 'vitest'
-import { Account, AppHeader, DragCard, Launcher, ListHead, PaneHead, SessionHeader, TopBar, UpdateButton, UsageBars, UsageRow } from '../src'
+import { Account, AppHeader, DragCard, Rail, RailButton, Launcher, ListHead, PaneHead, SessionHeader, TopBar, UpdateButton, UsageBars, UsageRow } from '../src'
 import { fireEvent } from '@testing-library/react'
 import { css, rule } from './css'
 
@@ -166,5 +166,26 @@ describe('AppHeader / TopBar (spawn: a head with no brand slot, a bar with a ref
     expect(rule(c, '.sp-top-bar')).toMatchObject({ overflow: 'visible', 'min-width': '0', 'flex-shrink': '0' })
     expect(rule(c, '.sp-top-bar > *')['flex-shrink']).toBe('0')
     expect(rule(c, '.sp-top-bar > .sp-top-bar__spacer')).toMatchObject({ flex: '1 1 0', 'min-width': '0' })
+  })
+})
+
+describe('Rail (spawn: the sessions column, the usage bars, element props on the buttons)', () => {
+  it('a button: its own face, element props win over the label\'s', () => {
+    render(<RailButton label="이름" title="이름 · 쉬는 중" aria-pressed={false} mood="idle" onClick={() => {}}><b>f</b></RailButton>)
+    const b = screen.getByRole('button')
+    expect(b.getAttribute('aria-label')).toBe('이름'); expect(b.getAttribute('title')).toBe('이름 · 쉬는 중')
+    expect(b.getAttribute('aria-pressed')).toBe('false'); expect(b.querySelector('b')).not.toBeNull()
+  })
+  it('usage: two bars, the tone from 80/90 %, the numbers in the title; nothing without bars', () => {
+    const { container } = render(<Rail label="r"><Rail.Sessions><i /></Rail.Sessions><Rail.Usage bars={[{ key: 'a', label: '5시간', value: 85 }, { key: 'b', label: '주간', value: null }]} /><Rail.Usage bars={[]} /></Rail>)
+    const u = container.querySelectorAll('.sp-rail__usage')
+    expect(u.length).toBe(1); expect(u[0].getAttribute('title')).toBe('5시간 85% · 주간 —')
+    const bars = u[0].querySelectorAll('.sp-rail__bar')
+    expect(bars[0].className).toBe('sp-rail__bar sp-rail__bar--warn'); expect((bars[0].firstChild as HTMLElement).style.height).toBe('85%')
+    expect(bars[1].className).toBe('sp-rail__bar'); expect((bars[1].firstChild as HTMLElement).style.height).toBe('0%')
+    expect(container.querySelector('.sp-rail__sessions > i')).not.toBeNull()
+    const c = css('Rail', 'rail.css')
+    expect(rule(c, '.sp-rail__sessions')).toMatchObject({ 'overflow-y': 'auto', 'min-height': '0', gap: '6px' })
+    expect(rule(c, '.sp-rail__bar')).toMatchObject({ width: '3px', 'border-radius': '2px' })
   })
 })

@@ -11,6 +11,7 @@
 - PaneHead: takes a ref and any element props (spawn: its width, the slide's transform, the press that drags the pane).
 - UpdateButton: `icon={null}` shows the words only.
 - SessionHeader as spawn's: `bare` (the head only, any element props), `tabs` (two or more: the tab row; the one in view keeps the name and branch), `rename` (its own field), `remote` and `account` (in spawn's order: tools → 원격 → flip → account → ×), `nameTitle`, `branchTitle`, `closeTitle`, an app-kept `closing` with `onCloseCancel` and `closeConfirmName`; the tools' gap 2px and 6px after, the container only while the tools are in, the mid-bar line only for the head's own words.
+- Rail: `Rail.Sessions` (the scrolling column), `Rail.Usage` (two thin bars, 80/90 % tones); RailButton takes children as its face and element props (title, aria-pressed) that win over the label's.
 - AppHeader: `brand` optional, element props. TopBar: a ref, element props, never shrinking items and a `sp-top-bar__spacer`, overflow visible (a menu hangs below).
 - Launcher: its focus ring 1px outside, as spawn's buttons have it.
 

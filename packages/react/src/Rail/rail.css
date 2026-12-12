@@ -12,3 +12,13 @@
 .sp-rail-btn--needs-you .sp-rail-btn__dot { background: var(--amber); }
 .sp-rail-btn--error .sp-rail-btn__dot { background: var(--danger); }
 .sp-rail-btn--ended { opacity: 0.45; }
+/* the open sessions (.w-rail-sessions): the full rail width, so the chosen one's bar at the edge is not cut off */
+.sp-rail__sessions { flex: 1 1 auto; align-self: stretch; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 2px 0; overflow-y: auto; overflow-x: hidden; }
+.sp-rail__sessions::-webkit-scrollbar { width: 0; }
+/* usage (.w-rail-usage): two thin bars filling from the bottom */
+.sp-rail__usage { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 0; cursor: default; }
+.sp-rail__bars { display: flex; gap: 4px; align-items: flex-end; height: 26px; }
+.sp-rail__bar { position: relative; width: 3px; height: 100%; border-radius: 2px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+.sp-rail__bar i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 2px; background: var(--bar); }
+.sp-rail__bar--warn i { background: var(--bar-warn); }
+.sp-rail__bar--danger i { background: var(--bar-danger); }
