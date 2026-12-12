@@ -2,7 +2,7 @@
 import { render, screen } from '@testing-library/react'
 import React from 'react'
 import { describe, expect, it, vi } from 'vitest'
-import { Account, DragCard, Launcher, ListHead, PaneHead, SessionHeader, UpdateButton, UsageBars, UsageRow } from '../src'
+import { Account, AppHeader, DragCard, Launcher, ListHead, PaneHead, SessionHeader, TopBar, UpdateButton, UsageBars, UsageRow } from '../src'
 import { fireEvent } from '@testing-library/react'
 import { css, rule } from './css'
 
@@ -149,5 +149,22 @@ describe('SessionHeader (spawn: tabs, its rename field, the app-kept close, 원�
     fireEvent.click(screen.getByRole('button', { name: '탭 닫기: b' })); expect(shut).toHaveBeenCalled(); expect(sel).not.toHaveBeenCalled()
     fireEvent.keyDown(b, { key: 'Enter' }); expect(sel).toHaveBeenCalled()
     expect(document.querySelector('.sp-session-header__tab--on .sp-session-header__branch')!.textContent).toBe('main')
+  })
+})
+
+describe('AppHeader / TopBar (spawn: a head with no brand slot, a bar with a ref whose items never shrink)', () => {
+  it('no brand: the actions start at the left; element props pass', () => {
+    render(<AppHeader className="w-card w-head" data-x="h" actions={<button>a</button>} />)
+    const h = document.querySelector('header.sp-app-header')!
+    expect(h.querySelector('.sp-app-header__brand')).toBeNull(); expect(h.getAttribute('data-x')).toBe('h')
+  })
+  it('TopBar: a ref; never a scrollbar, items keep their size, the spacer takes the room', () => {
+    const ref = React.createRef<HTMLDivElement>()
+    render(<TopBar ref={ref} className="w-term-tabs"><span className="sp-top-bar__spacer" /></TopBar>)
+    expect(ref.current!.className).toBe('sp-top-bar w-term-tabs')
+    const c = css('AppHeader', 'app-header.css')
+    expect(rule(c, '.sp-top-bar')).toMatchObject({ overflow: 'visible', 'min-width': '0', 'flex-shrink': '0' })
+    expect(rule(c, '.sp-top-bar > *')['flex-shrink']).toBe('0')
+    expect(rule(c, '.sp-top-bar > .sp-top-bar__spacer')).toMatchObject({ flex: '1 1 0', 'min-width': '0' })
   })
 })
