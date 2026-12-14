@@ -16,6 +16,14 @@ One session in the list: its Pokémon, name, state and HP. Enter opens, F2 renam
 
 <PropsTable of="SessionRow" lang="en" />
 
+## When the app owns the row
+
+- With `onOpen` the row is its own button: role, Tab, Enter/Space and click.
+- Without it the app owns role, keys and click (spawn: Alt+arrow reordering, Ctrl+click).
+- Give `closing` and the app owns the × state: each press calls `onClose`, and the pointer leaving calls `onCloseCancel`.
+- `picture` is the head's first cell as given, with no wrapper.
+- `state={null}` drops the state text, a node replaces it, and leaving it out gives the default pill.
+
 ## Accessibility
 
 The row is a button named by its name and state; in compact the state stays in its name. The × shows when the keyboard reaches it.

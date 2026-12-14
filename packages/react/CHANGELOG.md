@@ -6,7 +6,7 @@
 - ListHead: each mode's tooltip (`labels.compactTitle`, `labels.detailTitle`), as spawn's list head has them.
 - Launcher: `newTitle`, `newIcon` and `alts` (each with the app's own icon, label and tooltip) for spawn's three buttons beside the main one; the alt button inherits its font and spaces an icon and words by 6px, as spawn's.
 - UpdateButton: `icon`, `title`, `name` and `className`: the app's glyph, its longer tooltip, a name that says more than the words shown.
-- Account: `title`, `initial` and `signInTitle` (spawn's tooltips, its letter as written); the photo sends no referrer (Google's avatars).
+- Account: `title`, `initial` and `signInTitle` (spawn's tooltips, its letter as written); the photo sends no referrer (Google's avatars). Signed in with no `onOpen`: a picture (`role="img"`, `.sp-account__avatar--static`), not a button that does nothing.
 - UsageRow (new): spawn's one limit row — 0–100, `undefined` on its way (the bar takes the row and shimmers), `null` never heard (a dash); a small %, the bar at least 2 %, the reset as given with its tooltip. UsageBars: `children` (rows), `accounts` (tighter columns), `idleLabel`, `as="section"` and any element props (the opener's); the shimmer at spawn's 10 %.
 - PaneHead: takes a ref and any element props (spawn: its width, the slide's transform, the press that drags the pane).
 - UpdateButton: `icon={null}` shows the words only.

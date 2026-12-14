@@ -16,6 +16,14 @@ import PropsTable from '../../../../components/PropsTable.astro'
 
 <PropsTable of="SessionRow" />
 
+## 앱이 직접 맡을 때
+
+- `onOpen`을 주면 줄이 스스로 버튼이 돼요. role, Tab, Enter·Space, 클릭을 줄이 맡아요.
+- `onOpen`을 빼면 role·키·클릭을 앱이 맡아요. spawn처럼 Alt+화살표 순서 바꾸기나 Ctrl+클릭을 직접 처리할 때 써요.
+- ×는 `closing`을 주면 앱이 상태를 가져요. 누를 때마다 `onClose`, 마우스가 떠나면 `onCloseCancel`이 불려요.
+- `picture`는 머리 칸의 첫 칸에 그대로 들어가요. 감싸는 요소는 없어요.
+- `state`에 `null`을 주면 상태 글이 빠지고, 노드를 주면 그 노드가 들어가요. 주지 않으면 기본 알약이 나와요.
+
 ## 접근성
 
 줄은 이름과 상태를 함께 읽는 버튼이에요. 간략에서는 점만 보여도 상태 글은 이름에 들어 있어요. ×는 키보드로 닿으면 보여요.

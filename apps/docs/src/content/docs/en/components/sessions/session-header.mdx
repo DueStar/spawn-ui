@@ -14,6 +14,11 @@ The bar over a session: who, where, its tools and its ×.
 
 <PropsTable of="SessionHeader" lang="en" />
 
+## When the app owns the header
+
+- Give `closing` and the app owns the × state: each press calls `onClose`, and the pointer leaving calls `onCloseCancel`.
+- A rename field passed as `rename` takes the name's place.
+
 ## Accessibility
 
 Double-click the name to rename; the × asks once.

@@ -60,12 +60,19 @@ describe('UpdateButton (spawn: its own glyphs, a tooltip with the versions)', ()
 
 describe('Account (spawn: its tooltips, the letter as written, a Google photo without a referrer)', () => {
   it('signed in: the given tooltip and letter; the photo sends no referrer', () => {
-    const { rerender } = render(<Account user={{ name: 'chan' }} title="a@b.c · 10:00 동기화" initial="c" signInLabel="로그인" onSignIn={() => {}} />)
+    const { rerender } = render(<Account user={{ name: 'chan' }} title="a@b.c · 10:00 동기화" initial="c" signInLabel="로그인" onSignIn={() => {}} onOpen={() => {}} />)
     const b = screen.getByRole('button', { name: 'chan' })
     expect(b.getAttribute('title')).toBe('a@b.c · 10:00 동기화')
     expect(b.textContent).toBe('c')
     rerender(<Account user={{ name: 'chan', photo: 'https://x/p.png' }} signInLabel="로그인" onSignIn={() => {}} />)
     expect(document.querySelector('.sp-account__avatar img')!.getAttribute('referrerpolicy')).toBe('no-referrer')
+  })
+  it('signed in with nothing to open: a picture, not a button (nothing to press)', () => {
+    render(<Account user={{ name: 'chan' }} initial="c" signInLabel="로그인" onSignIn={() => {}} />)
+    expect(screen.queryByRole('button')).toBeNull()
+    const pic = screen.getByRole('img', { name: 'chan' })
+    expect(pic.className).toContain('sp-account__avatar--static')
+    expect(rule(css('Account', 'account.css'), '.sp-account__avatar--static').cursor).toBe('default')
   })
   it('signed out: the sign-in tooltip', () => {
     render(<Account signInLabel="로그인" signInTitle="Google로 로그인" onSignIn={() => {}} />)

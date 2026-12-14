@@ -245,9 +245,9 @@
     {
       "name": "brand",
       "type": "ReactNode",
-      "required": true,
+      "required": false,
       "default": null,
-      "description": "The wordmark"
+      "description": "The wordmark (left out: the actions start at the left, as spawn's 업무 모드)"
     },
     {
       "name": "actions",
@@ -306,7 +306,7 @@
   "Banner": [
     {
       "name": "layout",
-      "type": "\"card\" | \"compact\" | \"row\" | \"floating\"",
+      "type": "\"row\" | \"card\" | \"compact\" | \"floating\"",
       "required": false,
       "default": "card",
       "description": "card: the chat's banner (the default) · compact: the widget's ask · row: inside a session row · floating: fixed at the top"
@@ -373,7 +373,7 @@
     },
     {
       "name": "well",
-      "type": "\"card\" | \"term\"",
+      "type": "\"term\" | \"card\"",
       "required": false,
       "default": "card",
       "description": "A well's fill: card, or term (the terminal's black, under code and diffs)"
@@ -1059,7 +1059,7 @@
     },
     {
       "name": "look",
-      "type": "\"card\" | \"inline\" | \"panel\"",
+      "type": "\"inline\" | \"card\" | \"panel\"",
       "required": false,
       "default": "inline",
       "description": "inline: in the conversation, scrolls sideways · card: in a permission card, wraps, max 220 · panel: the changes panel, wraps"
@@ -2422,6 +2422,13 @@
       "description": "A session's picture (a SessionPicture at 26)"
     },
     {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Any other face (the app's own icon or mark); before `picture` and `icon`"
+    },
+    {
       "name": "mood",
       "type": "SessionMood",
       "required": false,
@@ -2691,6 +2698,13 @@
       "description": ""
     },
     {
+      "name": "nameTitle",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "The name's tooltip (default: the name)"
+    },
+    {
       "name": "project",
       "type": "string",
       "required": false,
@@ -2705,6 +2719,13 @@
       "description": ""
     },
     {
+      "name": "branchTitle",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": ""
+    },
+    {
       "name": "tools",
       "type": "ReactNode",
       "required": false,
@@ -2712,11 +2733,25 @@
       "description": "The chat's tools (the density menu, the changes button)"
     },
     {
+      "name": "remote",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "After the tools (spawn: the 원격 pill)"
+    },
+    {
       "name": "lens",
       "type": "ReactNode",
       "required": false,
       "default": null,
       "description": "채팅 · 터미널"
+    },
+    {
+      "name": "account",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "Just before the × (spawn: the session's account)"
     },
     {
       "name": "onRename",
@@ -2733,6 +2768,27 @@
       "description": "Shown in place of the name while renaming (a TextInput look=\"rename\")"
     },
     {
+      "name": "rename",
+      "type": "SessionRename",
+      "required": false,
+      "default": null,
+      "description": "Or the header's own rename field"
+    },
+    {
+      "name": "tabs",
+      "type": "SessionTab[]",
+      "required": false,
+      "default": null,
+      "description": "Two or more: the left part is these tabs"
+    },
+    {
+      "name": "tabsLabel",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": ""
+    },
+    {
       "name": "onClose",
       "type": "(() => void)",
       "required": false,
@@ -2747,6 +2803,27 @@
       "description": ""
     },
     {
+      "name": "closeTitle",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "The ×'s tooltip (default: its label)"
+    },
+    {
+      "name": "closing",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Controlled asking (the app keeps it); left out, the header asks on its own for 3 s"
+    },
+    {
+      "name": "onCloseCancel",
+      "type": "(() => void)",
+      "required": false,
+      "default": null,
+      "description": "The pointer left the asking × (controlled)"
+    },
+    {
       "name": "closeConfirmLabel",
       "type": "string",
       "required": false,
@@ -2759,6 +2836,20 @@
       "required": false,
       "default": null,
       "description": ""
+    },
+    {
+      "name": "closeConfirmName",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "The asking ×'s name (default: closeConfirmLabel)"
+    },
+    {
+      "name": "bare",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "No bar of its own: the head only (in a pane, a tile, or an app's own bar)"
     },
     {
       "name": "className",
@@ -2821,6 +2912,27 @@
       "description": ""
     },
     {
+      "name": "nameTitle",
+      "type": "string | null",
+      "required": false,
+      "default": null,
+      "description": "The name's hover words (left out: the name; null: none)"
+    },
+    {
+      "name": "onNameDoubleClick",
+      "type": "((e: MouseEvent<HTMLSpanElement, MouseEvent>) => void)",
+      "required": false,
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "rename",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "A field in the name's place while it is renamed (an input with the class sp-session-row__rename)"
+    },
+    {
       "name": "mood",
       "type": "SessionMood",
       "required": true,
@@ -2839,7 +2951,21 @@
       "type": "ReactNode",
       "required": true,
       "default": null,
-      "description": "A SessionPicture (or the app's own)"
+      "description": "A SessionPicture (or the app's own): the row's first column"
+    },
+    {
+      "name": "state",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "The app's own status in the pill's place (left out: a Pill; null: none, as a plain shell's)"
+    },
+    {
+      "name": "badge",
+      "type": "ReactNode",
+      "required": false,
+      "default": null,
+      "description": "A small tag before the status (the app's 보드)"
     },
     {
       "name": "project",
@@ -2856,6 +2982,13 @@
       "description": ""
     },
     {
+      "name": "branchTitle",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": ""
+    },
+    {
       "name": "tool",
       "type": "string",
       "required": false,
@@ -2863,8 +2996,22 @@
       "description": "The AI tool, when not the default one"
     },
     {
+      "name": "toolTitle",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": ""
+    },
+    {
       "name": "lv",
       "type": "number",
+      "required": false,
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "lvTitle",
+      "type": "string",
       "required": false,
       "default": null,
       "description": ""
@@ -2877,18 +3024,25 @@
       "description": "The helpers' pictures, on line 1 before the mood"
     },
     {
+      "name": "helpersTitle",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": ""
+    },
+    {
       "name": "hp",
       "type": "number",
       "required": false,
       "default": null,
-      "description": "Context left, 0–1 (left out: no bar, as a plain shell)"
+      "description": "Context left, 0–1 (left out: no bar and no tick, as a plain shell)"
     },
     {
       "name": "hpFull",
       "type": "boolean",
       "required": false,
       "default": null,
-      "description": "The context is full: the bar fades"
+      "description": "Not known (or full): the bar and the tick fade"
     },
     {
       "name": "hpLabel",
@@ -2902,10 +3056,17 @@
       "type": "string",
       "required": false,
       "default": null,
-      "description": "The bar's name for screen readers"
+      "description": "The bar's name for screen readers, and its and the number's hover words"
     },
     {
       "name": "model",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": ""
+    },
+    {
+      "name": "modelTitle",
       "type": "string",
       "required": false,
       "default": null,
@@ -2916,7 +3077,7 @@
       "type": "string",
       "required": false,
       "default": null,
-      "description": "Tokens left, as words (124K)"
+      "description": "Tokens left, as words (124K; — when not known)"
     },
     {
       "name": "chosen",
@@ -2947,18 +3108,25 @@
       "description": "In the floating widget card: the chosen bar sits 4px in, not 8"
     },
     {
+      "name": "hop",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "Waiting on you without the needs-you mood (a question asked): the picture hops"
+    },
+    {
       "name": "asking",
       "type": "ReactNode",
       "required": false,
       "default": null,
-      "description": "A question asked in the row (a Banner layout=\"row\")"
+      "description": "A question asked in the row (a Banner layout=\"row\", or the app's own)"
     },
     {
       "name": "onOpen",
-      "type": "() => void",
-      "required": true,
+      "type": "(() => void)",
+      "required": false,
       "default": null,
-      "description": ""
+      "description": "Opens it: the row is then a button (Enter, Space, F2 renames). Left out, the app owns the row's click and keys"
     },
     {
       "name": "onRename",
@@ -2979,7 +3147,7 @@
       "type": "(() => void)",
       "required": false,
       "default": null,
-      "description": "The × asks once, then closes"
+      "description": "The × asks once, then closes (controlled with `closing`: each press calls onClose)"
     },
     {
       "name": "closeLabel",
@@ -2996,11 +3164,32 @@
       "description": ""
     },
     {
+      "name": "closeConfirmName",
+      "type": "string",
+      "required": false,
+      "default": null,
+      "description": "The asking ×'s name (default: closeConfirmLabel)"
+    },
+    {
       "name": "closeConfirmHint",
       "type": "string",
       "required": false,
       "default": null,
       "description": "The ×'s hover words while it asks (one more press closes)"
+    },
+    {
+      "name": "closing",
+      "type": "boolean",
+      "required": false,
+      "default": null,
+      "description": "The app keeps the asking state: the × asks while this is true"
+    },
+    {
+      "name": "onCloseCancel",
+      "type": "(() => void)",
+      "required": false,
+      "default": null,
+      "description": "The pointer left the asking × (controlled)"
     },
     {
       "name": "tools",
@@ -3439,14 +3628,14 @@
     },
     {
       "name": "look",
-      "type": "\"card\" | \"form\" | \"note\" | \"rename\"",
+      "type": "\"form\" | \"note\" | \"card\" | \"rename\"",
       "required": false,
       "default": "form",
       "description": "form: a settings field (the default) · rename: a name edited in place · card: a field on a chat card · note: a feedback box"
     },
     {
       "name": "size",
-      "type": "\"times\" | \"tool\" | \"rank\"",
+      "type": "\"tool\" | \"times\" | \"rank\"",
       "required": false,
       "default": "tool",
       "description": "A form field's padding: times 4px 6px · tool 6px 9px (the default) · rank 6px 10px, 180 wide"
@@ -3864,7 +4053,7 @@
       "type": "ReactNode",
       "required": false,
       "default": null,
-      "description": "The app's own glyph (default: an arrow down, a circle arrow when ready, a warning when failed)"
+      "description": "The app's own glyph (default: an arrow down, a circle arrow when ready, a warning when failed); null: words only"
     },
     {
       "name": "title",

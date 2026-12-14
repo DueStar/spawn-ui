@@ -14,6 +14,11 @@ import PropsTable from '../../../../components/PropsTable.astro'
 
 <PropsTable of="SessionHeader" />
 
+## 앱이 직접 맡을 때
+
+- ×는 `closing`을 주면 앱이 상태를 가져요. 누를 때마다 `onClose`, 마우스가 떠나면 `onCloseCancel`이 불려요.
+- 이름 바꾸기 입력칸은 `rename`으로 넘기면 이름 자리에 들어가요.
+
 ## 접근성
 
 이름을 두 번 누르면 이름 바꾸기. ×는 한 번 묻고 닫아요.
